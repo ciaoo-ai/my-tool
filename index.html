@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>東京冬日自由行｜5天4夜完整行程簡報（12/18–12/22）</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      background:
+        radial-gradient(circle at 18% 8%, #d7ecfc 0%, transparent 48%),
+        radial-gradient(circle at 86% 22%, #fce7ea 0%, transparent 46%),
+        linear-gradient(180deg, #ddeefa 0%, #eff4fa 52%, #f4ede3 100%);
+      background-attachment: fixed;
+      padding: 72px 12px 136px;
+      line-height: 1.55;
+    }
+
+    body.scroll-mode {
+      padding-bottom: 48px;
+    }
+
+    /* ===== Fixed Top Floating Toolbar ===== */
+    .topbar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(480px, calc(100% - 20px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      padding: 7px 10px 7px 15px;
+      box-shadow: 0 10px 26px rgba(27, 45, 79, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 14px;
+      color: #1b2d4f;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-flag {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #c81e3a;
+      background: #fff0f2;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .top-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .top-btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-hotel {
+      background: linear-gradient(180deg, #ffe483 0%, #f5b935 100%);
+      color: #1b2d4f;
+      box-shadow: 0 2px 8px rgba(245, 185, 53, 0.35);
+    }
+
+    .btn-mode {
+      background: #f1f5f9;
+      color: #1b2d4f;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-mode.is-scroll {
+      background: #1b2d4f;
+      color: #fff;
+      border-color: #1b2d4f;
+    }
+
+    .btn-pdf {
+      background: #f1f5f9;
+      color: #1b2d4f;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* ===== Centered Mobile-Poster Stage ===== */
+    .stage {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      position: relative;
+      display: none;
+      min-height: 700px;
+      background: linear-gradient(180deg, #dff3fd 0%, #f5fbff 22%, #fffcf6 76%, #fef1dc 100%);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 18px 40px rgba(27, 45, 79, 0.11), 0 2px 8px rgba(27, 45, 79, 0.05);
+      overflow: hidden;
+      scroll-margin-top: 76px;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideFade 0.26s ease;
+    }
+
+    body.scroll-mode .slide {
+      display: block;
+      min-height: auto;
+      margin-bottom: 22px;
+      animation: none;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Page Number Badge */
+    .page-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(27, 45, 79, 0.08);
+      color: #2e4570;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Decorative corner snowflakes/petals on cover */
+    .corner-deco {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    .corner-deco.tl { top: 0; left: 0; }
+    .corner-deco.br { bottom: 0; right: 0; transform: rotate(180deg); }
+
+    /* ===== Slide Headers ===== */
+    .page-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1b2d4f;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(27, 45, 79, 0.18);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffe483;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      margin: 10px 0 9px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #1b2d4f;
+      letter-spacing: 0.02em;
+      line-height: 1.24;
+    }
+
+    .cover-title {
+      font-size: 30px;
+    }
+
+    .gold-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffe784 0%, #f7c744 100%);
+      color: #1b2d4f;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #d99d1e, 0 6px 14px rgba(245, 185, 53, 0.28);
+    }
+
+    .cover-meta {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2e4570;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Cover Illustration */
+    .hero-art {
+      margin: 15px 0 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(24, 102, 168, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.94);
+      background: #96d2f7;
+    }
+
+    .hero-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(27, 45, 79, 0.07);
+      border-radius: 14px;
+      padding: 11px 6px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(27, 45, 79, 0.05);
+    }
+
+    .stat-big {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #1b2d4f;
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #5b6d85;
+    }
+
+    /* Colored Section Boxes */
+    .section-box {
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-top: 12px;
+      border: 1.5px solid transparent;
+    }
+
+    .box-blue { background: #eef6fe; border-color: #9ec8f5; }
+    .box-amber { background: #fff6e8; border-color: #f2c780; }
+    .box-green { background: #eef8f0; border-color: #93d4a6; }
+    .box-purple { background: #f5f1fd; border-color: #c8b6f2; }
+    .box-pink { background: #fdf1f3; border-color: #f3b2c0; }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(27, 45, 79, 0.13);
+    }
+
+    .badge-blue { background: linear-gradient(135deg, #3c92e6, #2573c7); }
+    .badge-orange { background: linear-gradient(135deg, #f39c2b, #dd7f12); }
+    .badge-purple { background: linear-gradient(135deg, #8b69d6, #6d4ec0); }
+    .badge-green { background: linear-gradient(135deg, #43b465, #2f964e); }
+    .badge-pink { background: linear-gradient(135deg, #ee6d85, #da4d69); }
+    .badge-amber-soft { background: linear-gradient(135deg, #f3a84f, #df8522); }
+
+    .badge-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffe066;
+      color: #1b2d4f;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .hotel-name {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #1b2d4f;
+      margin: 0 0 3px;
+    }
+
+    .hotel-desc {
+      margin: 0 0 11px;
+      font-size: 12.5px;
+      color: #52637a;
+      font-weight: 500;
+    }
+
+    .driver-btn {
+      border: none;
+      background: #1b2d4f;
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(27, 45, 79, 0.22);
+    }
+
+    .flight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .flight-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(242, 199, 128, 0.55);
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+
+    .flight-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #1b2d4f;
+      margin-bottom: 3px;
+    }
+
+    .flight-label span {
+      color: #94a3b8;
+      margin: 0 3px;
+      font-weight: 400;
+    }
+
+    .flight-route {
+      font-size: 13px;
+      font-weight: 800;
+      color: #10355e;
+      margin-bottom: 2px;
+    }
+
+    .flight-note {
+      font-size: 11.3px;
+      color: #5b6d85;
+      line-height: 1.4;
+    }
+
+    /* ===== Overview List (Slide 2) ===== */
+    .overview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .overview-item {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(27, 45, 79, 0.08);
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(27, 45, 79, 0.05);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .overview-item:hover {
+      transform: translateY(-1px);
+      border-color: #93c5fd;
+    }
+
+    .day-pill {
+      flex: 0 0 60px;
+      background: #1b2d4f;
+      color: #fff;
+      border-radius: 11px;
+      padding: 7px 4px;
+      text-align: center;
+      line-height: 1.24;
+    }
+
+    .day-pill strong {
+      display: block;
+      font-size: 12px;
+    }
+
+    .day-pill span {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .ov-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ov-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1b2d4f;
+      margin-bottom: 2px;
+    }
+
+    .ov-sub {
+      font-size: 11.5px;
+      color: #5b6d85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ov-arrow {
+      color: #94a3b8;
+      font-size: 17px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .dashed-tip {
+      margin-top: 14px;
+      background: rgba(255, 253, 245, 0.94);
+      border: 1.5px dashed #d6c59c;
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #5c4a21;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    /* ===== Alert Banner on Day Pages ===== */
+    .day-banner {
+      background: #fff3cf;
+      border: 1.5px solid #ecc669;
+      border-radius: 13px;
+      padding: 9px 12px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.3px;
+      font-weight: 700;
+      color: #6b4700;
+    }
+
+    .day-banner.blue-alert {
+      background: #eaf4ff;
+      border-color: #9cc6f5;
+      color: #154375;
+    }
+
+    .day-banner.rose-alert {
+      background: #fff0f2;
+      border-color: #f4b2be;
+      color: #8c1d34;
+    }
+
+    /* ===== Timeline ===== */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, #60a5fa 0%, #f59e0b 38%, #34d399 70%, #a78bfa 100%);
+      opacity: 0.45;
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(27, 45, 79, 0.07);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 4px 12px rgba(27, 45, 79, 0.05);
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -21px;
+      top: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #2e84d6;
+      box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.9);
+    }
+
+    .dot-blue { border-color: #2e84d6; }
+    .dot-gray { border-color: #64748b; }
+    .dot-green { border-color: #43a05d; }
+    .dot-pink { border-color: #e25d72; }
+    .dot-orange { border-color: #dd8520; }
+    .dot-purple { border-color: #7958c2; }
+
+    .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .tl-time {
+      display: inline-block;
+      background: #edf4fc;
+      color: #1b2d4f;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tl-tags {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-blue { background: #e0f0ff; color: #1d5fa7; }
+    .tag-amber { background: #fff1cc; color: #8c5a00; }
+    .tag-green { background: #dcfce7; color: #157347; }
+    .tag-purple { background: #ede9fe; color: #6d28d9; }
+    .tag-pink { background: #ffe4ec; color: #be123c; }
+
+    .tl-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .tl-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1b2d4f;
+      line-height: 1.35;
+    }
+
+    .map-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: #eef6ff;
+      color: #1d5fa7;
+      border: 1px solid #cce2fb;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .map-btn:hover { background: #dbeefe; }
+
+    .tl-route {
+      margin: 3px 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1d5fa7;
+      background: #f1f7fe;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+    }
+
+    .tl-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .spot-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 12.3px;
+      color: #334155;
+    }
+
+    .spot-list li {
+      margin-bottom: 3px;
+    }
+
+    .spot-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-callout {
+      margin-top: 8px;
+      background: #fff8dc;
+      border-left: 3px solid #f5b935;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5d4307;
+    }
+
+    /* ===== Lists & Checklists ===== */
+    .num-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .num-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1b2d4f;
+    }
+
+    .num-circle {
+      flex: 0 0 21px;
+      height: 21px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .circle-green { background: #43a05d; }
+    .circle-amber { background: #dd8520; }
+    .circle-pink { background: #e25d72; }
+    .circle-blue { background: #2e84d6; }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1b2d4f;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(27, 45, 79, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .fill-purple { background: linear-gradient(90deg, #8b69d6, #6366f1); }
+    .fill-green { background: linear-gradient(90deg, #43b465, #16a34a); }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(27, 45, 79, 0.08);
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .check-row:hover { border-color: #a5b4fc; }
+
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .check-row input[type="checkbox"]:checked {
+      background: #2f964e;
+      border-color: #2f964e;
+    }
+
+    .check-row input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .check-row.checked { background: rgba(248, 250, 252, 0.85); }
+
+    .check-row.checked .check-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .check-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1b2d4f;
+      line-height: 1.4;
+    }
+
+    .check-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #5b6d85;
+    }
+
+    .checklist-footer {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .reset-link {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 8px;
+    }
+
+    .reset-link:hover {
+      background: rgba(27, 45, 79, 0.06);
+      color: #1b2d4f;
+    }
+
+    .red-alert {
+      margin-top: 12px;
+      background: #fff0ef;
+      border: 1.5px solid #f4b3b0;
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9b1c1c;
+    }
+
+    .red-dot {
+      flex: 0 0 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #e55b5b;
+      color: #fff;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .closing-banner {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #1b2d4f 0%, #2a5d9e 55%, #3c8ad0 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 15px 14px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(27, 45, 79, 0.2);
+    }
+
+    .closing-banner h3 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 900;
+    }
+
+    .closing-banner p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ===== Fixed Dark Navy Bottom Navigation Dock ===== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(480px, calc(100% - 20px));
+      background: rgba(27, 45, 79, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 9px 10px 10px;
+      box-shadow: 0 14px 36px rgba(15, 28, 52, 0.34);
+    }
+
+    body.scroll-mode .bottom-nav {
+      display: none;
+    }
+
+    .pill-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pill-tabs::-webkit-scrollbar { display: none; }
+
+    .pill-tab {
+      flex: 0 0 auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.88);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .pill-tab:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .pill-tab.active {
+      background: #f5b935;
+      color: #1b2d4f;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(245, 185, 53, 0.38);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
+    .nav-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+
+    .nav-status {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .nav-status .num-gold { color: #ffe483; }
+
+    /* ===== Hotel & Kinshicho Card Modal ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 28, 52, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .hotel-modal {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #1b2d4f 0%, #2a5388 100%);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 18px; }
+
+    .jp-card {
+      background: #fffbeb;
+      border: 2px solid #f5b935;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .jp-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #9a6700;
+      margin-bottom: 5px;
+    }
+
+    .jp-hotel {
+      font-size: 20px;
+      font-weight: 900;
+      color: #1b2d4f;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .jp-addr {
+      font-size: 14px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .jp-hint {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e7c268;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f4c81;
+    }
+
+    .edit-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
+    }
+
+    .edit-box label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .edit-box input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      color: #1b2d4f;
+      background: #fff;
+    }
+
+    .edit-box input:last-of-type { margin-bottom: 0; }
+
+    .mall-mini {
+      background: #eef6fe;
+      border: 1px solid #bfdbfe;
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #1e3a5f;
+    }
+
+    .mall-mini strong { display: block; margin-bottom: 4px; }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .m-action {
+      border: 1px solid #dbe5f0;
+      background: #f1f5f9;
+      color: #1b2d4f;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .m-action.primary {
+      grid-column: 1 / -1;
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 118px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(27, 45, 79, 0.95);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .topbar { padding: 6px 8px 6px 12px; }
+      .brand { font-size: 12.5px; }
+      .top-btn { padding: 5px 8px; font-size: 11.5px; }
+      .slide { padding: 22px 14px 20px; }
+      .page-title { font-size: 22px; }
+      .cover-title { font-size: 26px; }
+      .flight-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Print / Export PDF ===== */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body, body.scroll-mode {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .topbar,
+      .bottom-nav,
+      .modal-backdrop,
+      .toast,
+      .checklist-footer,
+      .map-btn {
+        display: none !important;
+      }
+      .stage { max-width: 100% !important; }
+      .slide {
+        display: block !important;
+        min-height: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 1.5px solid #d5e5f5 !important;
+        margin: 0 0 8mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Floating Toolbar -->
+  <header class="topbar">
+    <div class="brand" onclick="goToSlide(1)" title="回到封面">
+      <span class="brand-flag">JP</span>
+      <span>東京冬日行 5D4N</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn btn-hotel" type="button" onclick="openHotelModal()">🏨 飯店卡</button>
+      <button class="top-btn btn-mode" id="modeBtn" type="button" onclick="toggleMode()">📜 捲動版</button>
+      <button class="top-btn btn-pdf" type="button" onclick="window.print()">🖨️ 存PDF</button>
+    </div>
+  </header>
+
+  <!-- Main 10-Slide Stage -->
+  <main class="stage" id="stage">
+
+    <!-- ==================== 1 / 10: COVER ==================== -->
+    <section class="slide active" id="slide-1" data-slide="1" data-label="封面">
+      <svg class="corner-deco tl" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M0,0 L48,0 C32,14 14,32 0,48 Z" fill="#f3a6b8" opacity="0.58" />
+        <circle cx="15" cy="15" r="7" fill="#fffdf8" />
+        <circle cx="15" cy="15" r="3" fill="#e25d72" />
+      </svg>
+      <svg class="corner-deco br" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M0,0 L48,0 C32,14 14,32 0,48 Z" fill="#f3a6b8" opacity="0.58" />
+        <circle cx="15" cy="15" r="7" fill="#fffdf8" />
+        <circle cx="15" cy="15" r="3" fill="#e25d72" />
+      </svg>
+      <div class="page-num">1 / 10</div>
+
+      <div class="page-header">
+        <div class="kicker">TOKYO WINTER TRIP 2026</div>
+        <h1 class="page-title cover-title">東京冬日自由行</h1>
+        <div class="gold-pill">5天4夜 完整行程攻略</div>
+        <div class="cover-meta">
+          <span>📅 2026/12/18 (五) – 12/22 (二)</span>
+          <span>・</span>
+          <span>🗻 錦糸町連住 4 晚</span>
+        </div>
+      </div>
+
+      <!-- Custom Tokyo Winter SVG Illustration: Mt. Fuji + Skytree + Kaminarimon + Train -->
+      <div class="hero-art" aria-label="東京富士山晴空塔插畫">
+        <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="jpSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#89caf7" />
+              <stop offset="68%" stop-color="#d7efff" />
+              <stop offset="100%" stop-color="#fff4e0" />
+            </linearGradient>
+            <linearGradient id="fujiGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4877b5" />
+              <stop offset="100%" stop-color="#2a4f82" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="220" fill="url(#jpSky)" />
+          <!-- Winter Sun -->
+          <circle cx="486" cy="58" r="36" fill="#ffd6dc" opacity="0.55" />
+          <circle cx="486" cy="58" r="24" fill="#ff748b" opacity="0.88" />
+          <!-- Clouds -->
+          <g fill="#ffffff" opacity="0.88">
+            <rect x="34" y="28" width="84" height="20" rx="10" />
+            <circle cx="58" cy="28" r="12" />
+            <circle cx="86" cy="27" r="10" />
+            <rect x="344" y="24" width="90" height="18" rx="9" />
+            <circle cx="372" cy="24" r="11" />
+          </g>
+          <!-- Snowflakes -->
+          <g fill="#ffffff" opacity="0.85">
+            <circle cx="160" cy="36" r="3" />
+            <circle cx="242" cy="26" r="2.5" />
+            <circle cx="315" cy="48" r="3" />
+            <circle cx="556" cy="44" r="2.5" />
+            <circle cx="118" cy="76" r="2" />
+          </g>
+          <!-- Mt. Fuji -->
+          <path d="M120 176 L262 56 L300 56 L442 176 Z" fill="url(#fujiGrad)" />
+          <path d="M223 89 L262 56 L300 56 L339 89 L322 100 L306 90 L292 103 L278 90 L264 102 L248 90 L236 99 Z" fill="#ffffff" />
+          <!-- Tokyo Skytree (Right) -->
+          <g transform="translate(494 18)">
+            <polygon points="22,0 26,158 18,158" fill="#6b8eb5" />
+            <polygon points="22,28 34,158 10,158" fill="#89accf" stroke="#2c496b" stroke-width="1.5" />
+            <rect x="13" y="64" width="18" height="8" rx="3" fill="#ffffff" stroke="#2c496b" stroke-width="1.4" />
+            <rect x="10" y="92" width="24" height="10" rx="4" fill="#ffffff" stroke="#2c496b" stroke-width="1.4" />
+          </g>
+          <!-- Senso-ji Red Gate / Lantern (Left) -->
+          <g transform="translate(42 86)">
+            <path d="M2 22 L48 6 L94 22 L88 28 L8 28 Z" fill="#2c3e55" />
+            <rect x="14" y="28" width="10" height="62" fill="#d93848" />
+            <rect x="72" y="28" width="10" height="62" fill="#d93848" />
+            <rect x="12" y="28" width="72" height="10" fill="#c02636" />
+            <!-- Giant Kaminarimon Lantern -->
+            <ellipse cx="48" cy="54" rx="16" ry="19" fill="#e63946" stroke="#1b2d4f" stroke-width="2" />
+            <rect x="40" y="34" width="16" height="5" rx="2" fill="#1b2d4f" />
+            <rect x="40" y="71" width="16" height="5" rx="2" fill="#1b2d4f" />
+            <line x1="34" y1="48" x2="62" y2="48" stroke="#1b2d4f" stroke-width="1.2" opacity="0.5" />
+            <line x1="34" y1="60" x2="62" y2="60" stroke="#1b2d4f" stroke-width="1.2" opacity="0.5" />
+          </g>
+          <!-- City / Coastal Foreground Band -->
+          <rect y="168" width="600" height="52" fill="#3a7ab8" />
+          <rect y="164" width="600" height="12" fill="#77bf76" />
+          <!-- Enoden / JR Train -->
+          <g transform="translate(178 144)">
+            <rect x="0" y="6" width="244" height="34" rx="9" fill="#2e8b57" stroke="#1b2d4f" stroke-width="2.5" />
+            <rect x="2" y="22" width="240" height="12" fill="#f7c744" />
+            <rect x="14" y="11" width="28" height="12" rx="3" fill="#dff3fd" stroke="#1b2d4f" stroke-width="1.5" />
+            <rect x="52" y="11" width="34" height="12" rx="3" fill="#dff3fd" stroke="#1b2d4f" stroke-width="1.5" />
+            <rect x="96" y="11" width="34" height="12" rx="3" fill="#dff3fd" stroke="#1b2d4f" stroke-width="1.5" />
+            <rect x="140" y="11" width="34" height="12" rx="3" fill="#dff3fd" stroke="#1b2d4f" stroke-width="1.5" />
+            <rect x="184" y="11" width="34" height="12" rx="3" fill="#dff3fd" stroke="#1b2d4f" stroke-width="1.5" />
+            <circle cx="32" cy="43" r="6" fill="#1b2d4f" />
+            <circle cx="72" cy="43" r="6" fill="#1b2d4f" />
+            <circle cx="172" cy="43" r="6" fill="#1b2d4f" />
+            <circle cx="212" cy="43" r="6" fill="#1b2d4f" />
+          </g>
+          <!-- Water Shimmer -->
+          <line x1="48" y1="196" x2="136" y2="196" stroke="#a6dbf7" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+          <line x1="442" y1="200" x2="546" y2="200" stroke="#a6dbf7" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-big">5 天 4 夜</div>
+          <div class="stat-sub">12/18 五 ～ 12/22 二</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-big">連住錦糸町</div>
+          <div class="stat-sub">JR＋地鐵雙線超順</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-big">直達成田</div>
+          <div class="stat-sub">免轉車來回機場</div>
+        </div>
+      </div>
+
+      <div class="section-box box-blue">
+        <div class="section-badge badge-blue">🏨 入住飯店 <span class="badge-check">★</span></div>
+        <h2 class="hotel-name" id="coverHotelName">Provence Hotel 錦糸町</h2>
+        <p class="hotel-desc">〒130-0022 東京都墨田区江東橋 4-22-5・JR／半藏門線「錦糸町站」步行約 4–5 分・站旁即有 Arcakit UNIQLO、PARCO 24H 西友超市</p>
+        <button class="driver-btn" type="button" onclick="openHotelModal()">🚕 給司機看飯店地址 &amp; 商圈</button>
+      </div>
+
+      <div class="section-box box-amber">
+        <div class="section-badge badge-orange">✈️ 航班與航廈總覽</div>
+        <div class="flight-grid">
+          <div class="flight-card">
+            <div class="flight-label">去程<span>|</span>12/18 (五)</div>
+            <div class="flight-route">虎航 IT200 → 成田 T2</div>
+            <div class="flight-note">11:00–12:30 入境領行李<br />JR「空港第2ビル」搭車</div>
+          </div>
+          <div class="flight-card">
+            <div class="flight-label">回程<span>|</span>12/22 (二)</div>
+            <div class="flight-route">長榮 BR197 ← 成田 T1</div>
+            <div class="flight-note">14:00 起飛（約 17:10 抵台）<br />JR 坐到終點「成田空港」</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2 / 10: 5-DAY OVERVIEW ==================== -->
+    <section class="slide" id="slide-2" data-slide="2" data-label="行程總覽">
+      <div class="page-num">2 / 10</div>
+      <div class="page-header">
+        <div class="kicker">5-DAY OVERVIEW</div>
+        <h2 class="page-title">五日行程總覽</h2>
+        <div class="gold-pill">點擊任一天，直接跳至當日詳細時間表</div>
+      </div>
+
+      <div class="overview-list">
+        <button class="overview-item" type="button" onclick="goToSlide(3)">
+          <div class="day-pill"><strong>DAY 1</strong><span>12/18 五</span></div>
+          <div class="ov-body">
+            <div class="ov-title">成田入境 × 錦糸町 UNIQLO × 新宿</div>
+            <div class="ov-sub">IT200 抵 T2 → 入住 Provence Hotel → Arcakit UNIQLO → 新宿百貨＆3D三毛貓</div>
+          </div>
+          <span class="ov-arrow">›</span>
+        </button>
+
+        <button class="overview-item" type="button" onclick="goToSlide(4)">
+          <div class="day-pill"><strong>DAY 2</strong><span>12/19 六</span></div>
+          <div class="ov-body">
+            <div class="ov-title">小網神社 × 淺草 × 澀谷 × 六本木聖誕</div>
+            <div class="ov-sub">洗錢求財 → 淺草 → 13:30敘敘苑 → 15:30 SKY → 六本木點燈＆聖誕市集熱紅酒</div>
+          </div>
+          <span class="ov-arrow">›</span>
+        </button>
+
+        <button class="overview-item" type="button" onclick="goToSlide(5)">
+          <div class="day-pill"><strong>DAY 3</strong><span>12/20 日</span></div>
+          <div class="ov-body">
+            <div class="ov-title">鎌倉江之島 × 東京車站丸之內點燈</div>
+            <div class="ov-sub">八幡宮＆小町通 → 大佛 → 灌籃高手平交道 → 江之島 → 東京站 KITTE ＆丸之內燈海</div>
+          </div>
+          <span class="ov-arrow">›</span>
+        </button>
+
+        <button class="overview-item" type="button" onclick="goToSlide(6)">
+          <div class="day-pill"><strong>DAY 4</strong><span>12/21 一</span></div>
+          <div class="ov-body">
+            <div class="ov-title">富士山一日遊 × 東京車站一番街＆點燈</div>
+            <div class="ov-sub">新倉山淺間公園・河口湖大石公園・忍野八海 → 一番街拉麵街＆丸之內聖誕燈飾</div>
+          </div>
+          <span class="ov-arrow">›</span>
+        </button>
+
+        <button class="overview-item" type="button" onclick="goToSlide(7)">
+          <div class="day-pill"><strong>DAY 5</strong><span>12/22 二</span></div>
+          <div class="ov-body">
+            <div class="ov-title">錦糸町最後採買 × 成田 T1 返台</div>
+            <div class="ov-sub">退房拿行李 → 10:00 JR總武快速直達成田T1 → 免稅店 → 14:00 BR197</div>
+          </div>
+          <span class="ov-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="dashed-tip">
+        <span>❄️</span>
+        <span><strong>12月冬遊提醒：</strong>東京氣溫約 4–12°C，富士山河口湖約 -2～8°C，建議洋蔥式穿搭！另外<strong>去程成田 T2、回程成田 T1</strong>，航廈不同搭車下車點也不一樣喔！</span>
+      </div>
+
+      <div class="dashed-tip" style="margin-top:10px; border-color:#f3b2c0; background:#fff6f7; color:#7c2033;">
+        <span>⏰</span>
+        <span><strong>Day 2 預約進度：</strong>「敘敘苑 澀谷店」已預訂 <strong>12/19 13:30</strong>；「SHIBUYA SKY」預計搶 <strong>15:30 場次</strong>（入場前 14 天台灣時間 23:00 開賣，記得設鬧鐘！）。</span>
+      </div>
+    </section>
+
+    <!-- ==================== 3 / 10: DAY 1 ==================== -->
+    <section class="slide" id="slide-3" data-slide="3" data-label="D1 新宿">
+      <div class="page-num">3 / 10</div>
+      <div class="page-header">
+        <div class="kicker">DAY 1 ・ 12/18 (五)</div>
+        <h2 class="page-title">成田入境 × 錦糸町 UNIQLO × 新宿</h2>
+        <div class="gold-pill">直達電車進市區・超大型 UNIQLO・新宿 3D 三毛貓</div>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">11:00 – 12:30</span>
+            <div class="tl-tags">
+              <span class="tag tag-blue">虎航 IT200</span>
+              <span class="tag tag-amber">第二航廈 T2</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">成田機場第二航廈 入境＆領行李</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" target="_blank" rel="noopener">📍 機場</a>
+          </div>
+          <p class="tl-desc">備妥 Visit Japan Web 入境＆海關 QR 碼截圖加速通關。領完行李後依指標前往 B1「JR 線」乘車處，用 Suica／PASMO（或 iPhone Apple Pay 西瓜卡）即可直接刷卡進站。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">12:30 – 14:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">直達免轉車</span>
+              <span class="tag tag-blue">約 75 分鐘</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">成田機場 → 錦糸町</h3>
+          </div>
+          <div class="tl-route">🚃 JR 總武線快速：空港第2ビル → 錦糸町（IC 約 1,221 円）</div>
+          <p class="tl-desc">直接搭乘開往東京／久里濱／逗子方向的「JR 總武線快速」，免轉車直達錦糸町！</p>
+          <div class="tl-callout">💺 舒適升級撇步：拉大行李若想確保座位，可在月台售票機用 Suica 加購 4、5 號車廂「綠色車廂（Green Car）」雙層寬敞座位（約 +750～1,000 円）。</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-gray"></span>
+          <div class="tl-top">
+            <span class="tl-time">14:00 – 14:30</span>
+            <div class="tl-tags"><span class="tag tag-purple">連住 4 晚</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">Provence Hotel 錦糸町 Check-in／寄放行李</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Provence+Hotel+4-22-5+Kotobashi+Sumida+Tokyo" target="_blank" rel="noopener">📍 飯店</a>
+          </div>
+          <p class="tl-desc">地址：東京都墨田区江東橋 4-22-5（錦糸町站步行約 4–5 分鐘）。辦理入住或先寄放行李，輕裝出門先補齊冬日裝備！</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-green"></span>
+          <div class="tl-top">
+            <span class="tl-time">14:30 – 16:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">東東京最大級</span>
+              <span class="tag tag-amber">TAX FREE 免稅</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">UNIQLO Arcakit 錦糸町店（4F）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=UNIQLO+Arcakit+Kinshicho+Tokyo" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <p class="tl-desc">JR 錦糸町站北口步行 2 分鐘，約 750 坪超大型單層賣場，品項極齊全且支援免稅（營業 10:00–21:00）！第一天先把發熱衣、羽絨外套或大採購戰利品買完，直接拿回飯店放，不用提重物去新宿超聰明！</p>
+          <div class="tl-callout">💡 小撇步：記得帶護照結帳辦退稅！若只想快速補幾件，南口錦糸町 PARCO 也有 UNIQLO；但想逛最大間選北口 Arcakit 4F 最過癮。</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">16:00 – 16:30</span>
+            <div class="tl-tags"><span class="tag tag-green">約 25–30 分直達</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">錦糸町 → 新宿</h3>
+          </div>
+          <div class="tl-route">🚃 JR 中央・總武線各站停車（黃色車廂）：錦糸町 → 新宿</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">16:30 – 21:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-pink">百貨掃貨</span>
+              <span class="tag tag-amber">夜景＋晚餐</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">新宿商圈逛街、3D 三毛貓＆歌舞伎町</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Cross+Shinjuku+Vision+3D+Cat" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <ul class="spot-list">
+            <li><strong>南口百貨帶：</strong>NEWoMan（人氣甜點與質感選物）、Lumine 1/2/EST、高島屋＆Hands（東急手創館）</li>
+            <li><strong>東口必逛：</strong>伊勢丹（B1 頂級伴手禮與熟食必看）、東口廣場 <strong>3D 巨大三毛貓</strong>（16:30 入夜後畫面超清晰！）</li>
+            <li><strong>夜遊地標：</strong>歌舞伎町一番街霓虹招牌、哥吉拉頭像、<strong>東急歌舞伎町 TOWER</strong>（2F 霓虹祭典風美食街）</li>
+            <li><strong>晚餐口袋名單：</strong>思出橫丁（懷舊炭火串燒）、一蘭拉麵、牛舌利久等</li>
+          </ul>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-gray"></span>
+          <div class="tl-top">
+            <span class="tl-time">21:00 ～</span>
+            <div class="tl-tags"><span class="tag tag-blue">直達回飯店</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">新宿 → 錦糸町＆超市宵夜補給</h3>
+          </div>
+          <div class="tl-route">🚃 JR 中央・總武線各站停車：新宿 → 錦糸町</div>
+          <p class="tl-desc">回到錦糸町若還想買草莓、牛奶或宵夜，南口 PARCO B1 的<strong>西友超市 (SEIYU) 24 小時營業</strong>超好買！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4 / 10: DAY 2 ==================== -->
+    <section class="slide" id="slide-4" data-slide="4" data-label="D2 淺草澀谷">
+      <div class="page-num">4 / 10</div>
+      <div class="page-header">
+        <div class="kicker">DAY 2 ・ 12/19 (六)</div>
+        <h2 class="page-title">小網神社 × 淺草 × 澀谷 × 六本木</h2>
+        <div class="gold-pill">洗錢求財・13:30 敘敘苑・SKY 夜景・六本木聖誕市集</div>
+      </div>
+
+      <div class="day-banner rose-alert">
+        <span>⏰</span>
+        <span><strong>本日兩大關鍵時刻：</strong><strong>13:30 敘敘苑 澀谷店</strong>（已預訂 ✓）→ 步行 3–5 分鐘接 <strong>15:30 SHIBUYA SKY</strong>（預計預訂，12/19 日落約 16:28，悠閒卡位夕陽＋夜景！）。</span>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">08:30 – 09:15</span>
+            <div class="tl-tags"><span class="tag tag-purple">地鐵直達 4 分鐘</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">錦糸町 → 小網神社</h3>
+          </div>
+          <div class="tl-route">🚇 東京 Metro 半藏門線：錦糸町 → 水天宮前（8 號出口步行約 8–10 分）</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-orange"></span>
+          <div class="tl-top">
+            <span class="tl-time">09:15 – 09:45</span>
+            <div class="tl-tags">
+              <span class="tag tag-amber">社務所 09:00 開</span>
+              <span class="tag tag-green">東京最強財運</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">小網神社（參拜、洗錢、買御守）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Koami+Shrine+Tokyo" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <p class="tl-desc">東京超人氣「強運厄除・東京錢洗弁天」！先參拜再將硬幣／紙鈔放進竹籃於「錢洗之井」洗淨（擦乾收進錢包當錢母不花掉），09:00 社務所開門剛好買強運＆財運御守（週六容易排隊，09:15 到很聰明）。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top"><span class="tl-time">09:45 – 10:00</span></div>
+          <div class="tl-title-row"><h3 class="tl-title">小網神社 → 淺草</h3></div>
+          <div class="tl-route">🚶 步行 6 分至都營淺草線「人形町站 (A5 出口)」→ 淺草站（約 8 分）</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">10:00 – 12:40</span>
+            <div class="tl-tags">
+              <span class="tag tag-pink">悠閒漫遊 2.5 小時</span>
+              <span class="tag tag-amber">經典地標＋小吃</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">淺草寺・雷門・仲見世通＆周邊散步</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Senso-ji+Kaminarimon+Tokyo" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <ul class="spot-list">
+            <li><strong>雷門＆仲見世通：</strong>大燈籠打卡、逛老舖伴手禮、小嚐人形燒或抹茶點心（留點胃口給 13:30 敘敘苑！）</li>
+            <li><strong>淺草寺本堂＆傳法院通：</strong>參拜抽籤、拍五重塔與江戶風情商店街</li>
+            <li><strong>加碼順遊（免奔波）：</strong>可上雷門對面<strong>淺草文化觀光中心 8F 免費觀景台</strong>俯瞰雷門＋遠眺晴空塔，或漫步隅田川畔喝杯咖啡休息</li>
+          </ul>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">12:40 – 13:20</span>
+            <div class="tl-tags">
+              <span class="tag tag-amber">銀座線起點→終點</span>
+              <span class="tag tag-green">直達免轉車</span>
+            </div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">淺草 → 澀谷</h3></div>
+          <div class="tl-route">🚇 東京 Metro 銀座線：淺草 → 澀谷（約 33–35 分直達）</div>
+          <p class="tl-desc">淺草是銀座線<strong>起點站</strong>、澀谷是<strong>終點站</strong>，不僅免轉車不怕坐過站，還很容易搶到座位一路休息到澀谷！出站往澀谷 109／文化村通方向步行約 3–5 分鐘即達餐廳。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-orange"></span>
+          <div class="tl-top">
+            <span class="tl-time">13:30 – 15:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">已預訂 13:30 ✓</span>
+              <span class="tag tag-amber">午間套餐高 CP</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">敘敘苑 澀谷店（午餐）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Jojoen+Shibuya+26-2+Udagawacho+Tokyo" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <p class="tl-desc"><strong>地址：</strong>東京都渋谷区宇田川町 26-2 サンルイビル 8F（鄰近澀谷 109 與文化村通）。午間燒肉套餐含招牌沙拉、泡菜、小菜、湯、白飯、甜點與飲料，悠閒享用至 15:00 左右。</p>
+          <div class="tl-callout">🚶 餐後動線超順：從敘敘苑澀谷店穿過澀谷十字路口，步行僅 <strong>3～5 分鐘</strong>即可抵達 SHIBUYA SCRAMBLE SQUARE（SHIBUYA SKY 14F 入口）！</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">15:30 – 17:45</span>
+            <div class="tl-tags">
+              <span class="tag tag-amber">預計預訂 15:30</span>
+              <span class="tag tag-purple">16:28 日落黃金場</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">SHIBUYA SKY（白天 → 夕陽 → 夜景）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY+Tokyo" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <p class="tl-desc">15:30 入場時間非常充裕！寄放物品上到 360 度露天頂樓後，先拍明亮東京白天市景，再卡位 16:28 日落富士山夕陽，一路欣賞到璀璨夜景（若還有空檔可順路快閃 SHIBUYA STREAM／MIYASHITA PARK）。</p>
+          <div class="tl-callout">🎒 46F 嚴格寄物規定：後背包、隨身小包、帽子、圍巾、自拍棒、飲料全都不能帶上露天頂樓！請備妥 <strong>100 日圓硬幣</strong>使用 46F 退幣式置物櫃（僅可帶手機與有背帶相機），另請帶<strong>護照正本</strong>備查。</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">17:45 – 18:10</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">直達巴士約 15 分</span>
+              <span class="tag tag-blue">或地鐵轉 1 次</span>
+            </div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">澀谷 → 六本木之丘（詳細交通 2 選 1）</h3></div>
+          <ul class="spot-list">
+            <li><strong>🚌 方案 A（最推・免轉車直達門口）：</strong>從澀谷站東口巴士總站 <strong>「51 號乘車處」</strong>搭乘都營巴士 <strong>RH01（直行）或 都01</strong>，約 15 分鐘直達「六本木ヒルズ（六本木之丘）」！刷 Suica 即可上下車。</li>
+            <li><strong>🚇 方案 B（怕塞車選地鐵・約 13–15 分）：</strong>搭東京 Metro <strong>半藏門線／銀座線</strong>「澀谷 → 青山一丁目（2 站 4 分）」，轉<strong>都營大江戶線</strong> 1 站至「六本木站」；或搭 JR 山手線至惠比壽轉日比谷線至六本木（<strong>1C 出口</strong>直結六本木之丘）。</li>
+          </ul>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">18:10 – 20:30</span>
+            <div class="tl-tags">
+              <span class="tag tag-pink">聖誕市集至 21:00</span>
+              <span class="tag tag-blue">櫸坂點燈至 22:00</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">六本木之丘聖誕市集（熱紅酒）＆けやき坂點燈</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+Keyakizaka+Tokyo" target="_blank" rel="noopener">📍 六本木</a>
+          </div>
+          <ul class="spot-list">
+            <li><strong>🍷 六本木聖誕市集（大屋根廣場 O-Yane Plaza｜11:00–21:00）：</strong>免費入場！2026 第 20 週年德式斯圖加特風格市集，必喝暖呼呼<strong>德式熱紅酒（Glühwein）</strong>、現烤德國香腸配馬鈴薯，邊逛歐洲聖誕木屋雜貨順便解決晚餐！</li>
+            <li><strong>✨ けやき坂（櫸坂通）夢幻燈海（17:00–22:00）：</strong>400 公尺林蔭大道點亮約 97 萬顆「SNOW &amp; BLUE」藍白 LED，遠景直接與<strong>東京鐵塔同框</strong>，東京冬季最浪漫必拍地標！</li>
+          </ul>
+          <div class="tl-callout">💡 順遊順序建議：聖誕市集 <strong>21:00 打烊</strong>，建議先到大屋根廣場喝熱紅酒吃香腸逛木屋，再漫步到櫸坂通拍藍白燈海＋東京鐵塔（點燈至 22:00）！</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-gray"></span>
+          <div class="tl-top">
+            <span class="tl-time">20:30 ～</span>
+            <div class="tl-tags"><span class="tag tag-purple">約 32 分・轉 1 次</span></div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">六本木 → 錦糸町（回 Provence Hotel）</h3></div>
+          <div class="tl-route">🚇 都營大江戶線：六本木 → 青山一丁目（1 站 2 分）→ 轉半藏門線直達「錦糸町」（IC 約 320 円）</div>
+          <p class="tl-desc">轉乘站內指標清楚、不用出地面，抵達錦糸町後步行 4–5 分鐘即可回到 Provence Hotel 休息！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5 / 10: DAY 3 ==================== -->
+    <section class="slide" id="slide-5" data-slide="5" data-label="D3 鎌倉江之島">
+      <div class="page-num">5 / 10</div>
+      <div class="page-header">
+        <div class="kicker">DAY 3 ・ 12/20 (日)</div>
+        <h2 class="page-title">鎌倉江之島 × 東京車站點燈</h2>
+        <div class="gold-pill">江之電一日遊・灌籃高手平交道・丸之內聖誕燈海</div>
+      </div>
+
+      <div class="day-banner blue-alert">
+        <span>🎫</span>
+        <span><strong>江之電省錢券：</strong>到鎌倉站後直接於江之電售票機買「<strong>江之電一日券 のりおりくん</strong>」（成人 800 円／兒童 400 円），今日搭 4 趟以上現省又方便！</span>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">08:30 – 09:40</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">直達免轉車</span>
+              <span class="tag tag-blue">約 65–70 分</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">錦糸町 → 鎌倉</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kamakura+Station+Japan" target="_blank" rel="noopener">📍 鎌倉站</a>
+          </div>
+          <div class="tl-route">🚃 JR 總武快速／橫須賀線直通：錦糸町 → 鎌倉（約 1,000 円）</div>
+          <p class="tl-desc">一線直通鎌倉超輕鬆！想坐得更舒服也可於月台刷 Suica 加購綠色車廂（Green Car）。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-orange"></span>
+          <div class="tl-top">
+            <span class="tl-time">09:40 – 12:00</span>
+            <div class="tl-tags"><span class="tag tag-amber">古都散步＋美食</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">小町通商店街 → 鶴岡八幡宮</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsurugaoka+Hachimangu+Kamakura" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <p class="tl-desc">出鎌倉站東口左轉紅色鳥居即為<strong>小町通</strong>，沿路品嚐吻仔魚玉子燒、Giraffa 咖哩麵包、鎌倉茶々濃抹茶冰與鎌倉半月煎餅，走到底即抵達武家古都代表<strong>鶴岡八幡宮</strong>，參拜後可從若宮大路段葛步道返回車站。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-green"></span>
+          <div class="tl-top">
+            <span class="tl-time">12:00 – 14:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">江之電</span>
+              <span class="tag tag-amber">冬季 16:30 截止</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">長谷站：鎌倉大佛（高德院）＆長谷寺</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kotoku-in+Great+Buddha+of+Kamakura" target="_blank" rel="noopener">📍 導航</a>
+          </div>
+          <div class="tl-route">🚃 江之電：鎌倉 → 長谷（車程約 5 分鐘）</div>
+          <ul class="spot-list">
+            <li><strong>鎌倉大佛（高德院）：</strong>長谷站步行約 7 分鐘，門票 300 円（大佛胎內參拜 +50 円），近距離瞻仰國寶青銅露天大佛</li>
+            <li><strong>長谷寺（視時間）：</strong>距大佛步行約 5 分鐘，門票 400 円，木雕十一面觀音莊嚴壯觀，半山見晴台可俯瞰湘南海岸</li>
+          </ul>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">14:00 – 17:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-blue">灌籃高手名場景</span>
+              <span class="tag tag-pink">海景夕陽</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">鎌倉高校前平交道 → 江之島散步看海</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kamakurakokomae+Station+Crossing" target="_blank" rel="noopener">📍 平交道</a>
+          </div>
+          <div class="tl-route">🚃 江之電：長谷 → 鎌倉高校前 → 江之島</div>
+          <ul class="spot-list">
+            <li><strong>鎌倉高校前：</strong>出站步行 1 分鐘即達《灌籃高手》經典平交道，拍攝江之電與閃耀海面同框（拍照務必留在人行道內注意安全）</li>
+            <li><strong>江之島：</strong>漫步弁天橋上島（天晴可望見富士山！），逛江之島弁財天仲見世通吃現壓章魚仙貝、吻仔魚丼，參拜江島神社</li>
+          </ul>
+          <div class="tl-callout">✨ 12 月冬季限定彩蛋：江之島「<strong>湘南寶石（湘南の宝石）</strong>」關東三大燈光秀 17:00 點燈！若想看夢幻燈海（Samuel Cocking 苑＆燈塔夜間另售票），可彈性延後 30–60 分鐘再返程。</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">17:30 – 18:35</span>
+            <div class="tl-tags"><span class="tag tag-green">直達必經東京站</span></div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">江之島 → 鎌倉 → 東京車站</h3></div>
+          <div class="tl-route">🚃 江之電回鎌倉站 → 轉 JR 橫須賀線／總武快速至「東京站」（約 55 分）</div>
+          <p class="tl-desc">回錦糸町本來就會經過東京車站！直接在此下車逛車站＋看丸之內聖誕點燈超順路（與明天 12/21 可依體力彈性調配）。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">18:40 – 20:40</span>
+            <div class="tl-tags">
+              <span class="tag tag-pink">2026 哈利波特主題</span>
+              <span class="tag tag-amber">室內白色聖誕樹</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">東京車站丸之內聖誕點燈・KITTE・晚餐</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=KITTE+Marunouchi+Tokyo+Station" target="_blank" rel="noopener">📍 丸之內</a>
+          </div>
+          <ul class="spot-list">
+            <li><strong>🎄 KITTE 丸之內 1F 中庭（WHITE KITTE）：</strong>丸之內南口正對面！室內 15 公尺真冷杉<strong>白色聖誕樹</strong>與音樂燈光秀（吹暖氣拍超美，亮燈至 00:30）</li>
+            <li><strong>🪄 丸大樓 1F（Marucube）＆新丸大樓：</strong>2026 限定《哈利波特》霍格華茲聖誕樹燈光秀（17:00–21:00 每 15 分鐘一場）</li>
+            <li><strong>✨ 丸之內仲通＆行幸通燈海：</strong>1.2 公里香檳金 LED 大道（12 月延長點燈至 24:00）、行幸通聖誕小木屋市集與紅磚車站夜景</li>
+          </ul>
+          <div class="tl-callout">🚃 逛完吃飽後搭 <strong>JR 總武線快速（東京 → 錦糸町，僅 8 分鐘直達）</strong>，步行 4–5 分鐘即回 Provence Hotel！</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6 / 10: DAY 4 ==================== -->
+    <section class="slide" id="slide-6" data-slide="6" data-label="D4 富士山">
+      <div class="page-num">6 / 10</div>
+      <div class="page-header">
+        <div class="kicker">DAY 4 ・ 12/21 (一)</div>
+        <h2 class="page-title">富士山一日遊 × 東京車站＆點燈</h2>
+        <div class="gold-pill">冬雪富士山・動漫一番街・丸之內聖誕燈飾</div>
+      </div>
+
+      <div class="day-banner blue-alert">
+        <span>🧤</span>
+        <span><strong>山區禦寒必看：</strong>12 月河口湖與忍野八海氣溫約 <strong>-2°C～8°C</strong> 且湖畔風大，務必穿發熱衣、防風羽絨衣、毛帽手套並帶暖暖包！</span>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">07:20 左右</span>
+            <div class="tl-tags"><span class="tag tag-green">直達僅 8 分鐘</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">錦糸町 → 東京車站（前往集合點）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Station+Marunouchi+North+Exit" target="_blank" rel="noopener">📍 東京站</a>
+          </div>
+          <div class="tl-route">🚃 JR 總武線快速：錦糸町 → 東京（約 8 分鐘，直達）</div>
+          <p class="tl-desc">東京車站地下月台較深且出口眾多，建議預留 15–20 分鐘步行至旅行團指定集合點（多為丸之內北口或八重洲口附近），順道買好早餐與熱飲上車。</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-orange"></span>
+          <div class="tl-top">
+            <span class="tl-time">08:00 – 18:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-amber">富士山一日團</span>
+              <span class="tag tag-blue">冬季高能見度</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">富士山絕景一日遊（依旅行團行程）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Arakurayama+Sengen+Park" target="_blank" rel="noopener">📍 淺間公園</a>
+          </div>
+          <ul class="spot-list">
+            <li><strong>新倉山淺間公園：</strong>登上 398 階「咲くや姫階梯」，俯拍紅色五重塔忠靈塔 × 白雪富士山世界級明信片視角</li>
+            <li><strong>河口湖大石公園：</strong>湖岸無遮蔽全景欣賞富士山，天氣晴朗風小時有機會拍到逆富士，順逛自然生活館買富士山周邊與果醬</li>
+            <li><strong>忍野八海：</strong>富士山融雪歷經數十年過濾形成的八座清澈湧泉池，可品嚐炭烤草餅、仙貝與富士山豆腐</li>
+          </ul>
+          <div class="tl-callout">📸 冬遊優勢：12 月空氣乾冷清澈，是全年最容易看到「完整白雪冠富士山」的黃金季節！上山請穿好走防滑鞋並備好行動電源（低溫手機掉電較快）。</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">18:00 – 21:00</span>
+            <div class="tl-tags">
+              <span class="tag tag-pink">八重洲地下中央口</span>
+              <span class="tag tag-amber">先逛街再吃麵</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">東京車站一番街・拉麵街・丸之內點燈補逛</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=First+Avenue+Tokyo+Station" target="_blank" rel="noopener">📍 一番街</a>
+          </div>
+          <ul class="spot-list">
+            <li><strong>Character Street 動漫街（八重洲地下中央口｜營業至 20:30）：</strong>寶可夢、吉伊卡哇、吉卜力、JUMP SHOP、史努比一次逛齊，建議解散後先衝！</li>
+            <li><strong>東京拉麵街（營業至 23:00）：</strong>必吃「六厘舍」濃厚沾麵、「花道庵」味噌拉麵、「俺式純」豚骨、「天空之色」蔬菜拉麵（店外食券機點餐）</li>
+            <li><strong>伴手禮＆丸之內點燈補拍：</strong>站內伴手禮區補齊東京芭娜娜／Press Butter Sand；若 12/20 鎌倉回來太累，可把 <strong>KITTE 室內白色聖誕樹</strong>、<strong>丸大樓哈利波特聖誕樹（至 21:00）</strong>與<strong>丸之內仲通香檳金燈海（至 24:00）</strong>留到今晚輕鬆逛！</li>
+          </ul>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-gray"></span>
+          <div class="tl-top">
+            <span class="tl-time">21:00 ～</span>
+            <div class="tl-tags"><span class="tag tag-green">8 分鐘回飯店</span></div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">東京 → 錦糸町＆打包整理行李</h3></div>
+          <div class="tl-route">🚃 JR 總武線快速：東京 → 錦糸町（約 8 分鐘，直達）</div>
+          <p class="tl-desc">今晚先將戰利品裝箱秤重，並查詢明天 10:00 前後「JR 總武快速・成田空港行き」的準確發車時間！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 7 / 10: DAY 5 ==================== -->
+    <section class="slide" id="slide-7" data-slide="7" data-label="D5 返台">
+      <div class="page-num">7 / 10</div>
+      <div class="page-header">
+        <div class="kicker">DAY 5 ・ 12/22 (二)</div>
+        <h2 class="page-title">錦糸町採買 × 成田 T1 返台</h2>
+        <div class="gold-pill">輕鬆退房・直達機場・免稅店最後補貨</div>
+      </div>
+
+      <div class="day-banner rose-alert">
+        <span>✈️</span>
+        <span><strong>航廈重要提醒：</strong>回程長榮 BR197 在「<strong>成田第一航廈 (T1)</strong>」！搭 JR 總武快速務必坐到終點站「<strong>成田空港</strong>」，千萬不要在空港第 2 ビル下車喔！</span>
+      </div>
+
+      <div class="timeline">
+        <article class="tl-item">
+          <span class="tl-dot dot-green"></span>
+          <div class="tl-top">
+            <span class="tl-time">08:30 – 10:00</span>
+            <div class="tl-tags"><span class="tag tag-green">最後補貨＋退房</span></div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">退房、拿行李＆錦糸町晨間採買</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kinshicho+PARCO+Tokyo" target="_blank" rel="noopener">📍 商圈</a>
+          </div>
+          <p class="tl-desc">多數百貨 10:00 才開門，但以下三處可提早補貨：</p>
+          <ul class="spot-list">
+            <li><strong>PARCO B1 西友超市 (SEIYU)：</strong>24 小時營業，早起就能買零食與伴手禮</li>
+            <li><strong>Termina Yodobashi Camera：</strong>09:30 開門（JR 站南口直結）</li>
+            <li><strong>Arcakit B1 Life 超市：</strong>09:30 開門（阿卡將／大創／UNIQLO 為 10:00，建議前幾天晚上先逛）</li>
+          </ul>
+          <div class="tl-callout">🧳 10:00 準時回飯店領取行李，步行前往 JR 錦糸町站總武快速月台（出發前再巡房確認護照、充電器、保險箱）。</div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">10:00 – 11:30</span>
+            <div class="tl-tags">
+              <span class="tag tag-green">直達約 75 分</span>
+              <span class="tag tag-amber">約 1 小時 1 班</span>
+            </div>
+          </div>
+          <div class="tl-title-row">
+            <h3 class="tl-title">錦糸町 → 成田機場 第一航廈</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+1" target="_blank" rel="noopener">📍 成田T1</a>
+          </div>
+          <div class="tl-route">🚃 JR 總武線快速（成田空港行き）：錦糸町 → 成田空港（終點站）</div>
+          <p class="tl-desc">車資 IC 約 1,221 円。因直達成田機場班次約每小時 1 班，若錯過可改搭 JR 至千葉或日暮里轉 Skyliner／京成電鐵，提早 10 分鐘到月台最穩妥！</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-pink"></span>
+          <div class="tl-top">
+            <span class="tl-time">11:30 – 13:30</span>
+            <div class="tl-tags"><span class="tag tag-pink">報到＋免稅店</span></div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">長榮櫃檯託運報到、出境＆免稅店採買</h3></div>
+          <p class="tl-desc">辦理報到與安檢出境後，在 T1 免稅店（Fa-So-La 等）一次補齊 ROYCE 生巧克力、白色戀人、薯條三兄弟、東京芭娜娜、清酒與美妝，過安檢後買的免稅品可直接手提上機！</p>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-dot dot-blue"></span>
+          <div class="tl-top">
+            <span class="tl-time">14:00 起飛</span>
+            <div class="tl-tags">
+              <span class="tag tag-blue">長榮 BR197</span>
+              <span class="tag tag-green">約 17:10 抵桃園 T2</span>
+            </div>
+          </div>
+          <div class="tl-title-row"><h3 class="tl-title">成田機場第一航廈 (NRT T1) ✈ 台灣桃園 (TPE T2)</h3></div>
+          <p class="tl-desc">帶著滿滿東京冬日回憶、富士山美照與伴手禮平安返家！</p>
+        </article>
+      </div>
+
+      <div class="section-box box-green">
+        <div class="section-badge badge-green">🧳 返程登機前最後 3 確認 <span class="badge-check">✓</span></div>
+        <ol class="num-list">
+          <li><span class="num-circle circle-green">1</span><span>行動電源、備用鋰電池一律<strong>手提上機</strong>，不可放託運行李箱。</span></li>
+          <li><span class="num-circle circle-green">2</span><span>超過 100ml 液體／布丁／果凍／醬料類伴手禮務必託運；肉乾、肉鬆、含肉塊泡麵禁帶入境台灣。</span></li>
+          <li><span class="num-circle circle-green">3</span><span>日本免稅消耗品（藥妝、零食）離境前不可拆封，保持密封帶出境。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 8 / 10: BOOKINGS ==================== -->
+    <section class="slide" id="slide-8" data-slide="8" data-label="預約確認">
+      <div class="page-num">8 / 10</div>
+      <div class="page-header">
+        <div class="kicker">BOOKINGS &amp; TICKETS</div>
+        <h2 class="page-title">預約與票券確認</h2>
+        <div class="gold-pill">出發前逐項打勾（進度會自動儲存在手機）</div>
+      </div>
+
+      <div class="section-box box-purple" style="margin-top:0;">
+        <div class="section-badge badge-purple">🎟️ 必搶門票、餐廳與交通確認 <span class="badge-check">✓</span></div>
+        <div class="progress-header">
+          <span>預約完成度</span>
+          <div class="progress-track"><div class="progress-fill fill-purple" id="bookingProgressBar"></div></div>
+          <span id="bookingProgressText">0/7</span>
+        </div>
+
+        <div class="checklist" data-list="booking">
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-1" />
+            <div>
+              <div class="check-title">SHIBUYA SKY 門票（預計預訂 12/19 15:30 場次）</div>
+              <div class="check-sub">入場前 14 天台灣時間 23:00 準時開賣！12/19 夕陽約 16:28，15:30 入場最悠閒；平台購票須帶護照正本</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-2" checked />
+            <div>
+              <div class="check-title">敘敘苑 澀谷店 午餐訂位（2026/12/19 13:30 已預訂 ✓）</div>
+              <div class="check-sub">地址：渋谷区宇田川町 26-2 サンルイビル 8F｜從淺草搭銀座線直達澀谷步行 3–5 分，餐後步行 3–5 分即到 SHIBUYA SKY</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-3" />
+            <div>
+              <div class="check-title">富士山一日遊行程確認（12/21 東京站集合）</div>
+              <div class="check-sub">核對集合出口（丸之內北口／八重洲口）、集合時間、車牌／導遊聯絡方式</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-4" />
+            <div>
+              <div class="check-title">Visit Japan Web 入境＆海關線上申報</div>
+              <div class="check-sub">出發前填寫完成並將兩組 QR Code 離線截圖存進手機相簿</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-5" />
+            <div>
+              <div class="check-title">日本網路 eSIM／漫遊開通準備</div>
+              <div class="check-sub">建議出發前一天在台掃碼加入 eSIM，抵達日本關閉飛航後直接切換啟用</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-6" />
+            <div>
+              <div class="check-title">Suica / PASMO 交通卡備妥</div>
+              <div class="check-sub">iPhone 可直接於 Apple 錢包加入西瓜卡並刷卡儲值；實體卡確認餘額充足（5 天車資含機場約 6,500 円起）</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-bk-7" />
+            <div>
+              <div class="check-title">去回程航班與行李額度核對（IT200 &amp; BR197）</div>
+              <div class="check-sub">去程虎航 IT200（桃園 T1 → 成田 T2）確認手提＆託運公斤數；回程長榮 BR197（成田 T1 → 桃園 T2）</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="checklist-footer">
+          <button class="reset-link" type="button" onclick="resetChecklist('booking')">↺ 重設本頁勾選</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9 / 10: CHECKLIST ==================== -->
+    <section class="slide" id="slide-9" data-slide="9" data-label="必備清單">
+      <div class="page-num">9 / 10</div>
+      <div class="page-header">
+        <div class="kicker">PRE-TRIP CHECKLIST</div>
+        <h2 class="page-title">出發前必備清單</h2>
+        <div class="gold-pill">點擊清單可打勾核對，不怕漏帶東西！</div>
+      </div>
+
+      <div class="section-box box-green" style="margin-top:0;">
+        <div class="section-badge badge-green">🧳 東京冬遊必備物品 <span class="badge-check">✓</span></div>
+        <div class="progress-header">
+          <span>打包進度</span>
+          <div class="progress-track"><div class="progress-fill fill-green" id="packingProgressBar"></div></div>
+          <span id="packingProgressText">0/10</span>
+        </div>
+
+        <div class="checklist" data-list="packing">
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-1" />
+            <div><div class="check-title">護照（效期 6 個月以上）、身分證、電子機票</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-2" />
+            <div><div class="check-title">Visit Japan Web QR 碼、飯店／一日遊／SHIBUYA SKY 憑證截圖</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-3" />
+            <div><div class="check-title">旅平險／旅遊不便險保單（建議含班機延誤與海外醫療）</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-4" />
+            <div>
+              <div class="check-title">日幣現金（含 100 円硬幣）、海外高回饋信用卡</div>
+              <div class="check-sub">備註：SHIBUYA SKY 46F 置物櫃、小網神社洗錢／御守、江之電一日券皆需現金</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-5" />
+            <div><div class="check-title">手機、充電線、行動電源（手提上機；日本兩孔扁插與台灣通用）</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-6" />
+            <div><div class="check-title">必裝 APP：Google Maps、乘換案內、Google 翻譯、Payke</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-7" />
+            <div>
+              <div class="check-title">冬季保暖裝備：發熱衣、防風羽絨外套、毛帽、圍巾、手套、暖暖包</div>
+              <div class="check-sub">12/21 富士山河口湖可能零下，務必加強防風與手腳保暖</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-8" />
+            <div><div class="check-title">好走防滑鞋（鎌倉＆新倉山 398 階梯）、厚襪子</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-9" />
+            <div><div class="check-title">高保濕乳液、護唇膏、個人常備藥（日本冬天室內外都非常乾燥）</div></div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="jp-pk-10" />
+            <div><div class="check-title">摺疊晴雨傘、輕便環保購物袋（日本超商與店舖塑膠袋需加購）</div></div>
+          </label>
+        </div>
+
+        <div class="checklist-footer">
+          <button class="reset-link" type="button" onclick="resetChecklist('packing')">↺ 重設本頁勾選</button>
+        </div>
+      </div>
+
+      <div class="red-alert">
+        <span class="red-dot">!</span>
+        <span>JR 總武快速直達成田機場約每小時 1 班（並非每班快速車都開往機場），12/22 回程請務必前一晚用乘換案內查好 10:00 前後「成田空港行き」準確時刻！</span>
+      </div>
+    </section>
+
+    <!-- ==================== 10 / 10: TIPS ==================== -->
+    <section class="slide" id="slide-10" data-slide="10" data-label="交通提醒">
+      <div class="page-num">10 / 10</div>
+      <div class="page-header">
+        <div class="kicker">TOKYO SMART TIPS</div>
+        <h2 class="page-title">交通與冬遊貼心提醒</h2>
+        <div class="gold-pill">掌握動線細節，五天玩得最從容！</div>
+      </div>
+
+      <div class="section-box box-pink" style="margin-top:0;">
+        <div class="section-badge badge-pink">🚃 錦糸町雙線・交通神攻略 <span class="badge-check">✓</span></div>
+        <ul class="num-list">
+          <li><span class="num-circle circle-pink">✓</span><span><strong>去回不同航廈：</strong>去程 IT200 在成田 T2（<code>空港第2ビル</code> 上車），回程 BR197 在成田 T1（<code>成田空港</code> 下車）。</span></li>
+          <li><span class="num-circle circle-pink">✓</span><span><strong>幾乎免轉車：</strong>JR 總武線直達新宿／東京／鎌倉／成田；半藏門線直達水天宮前／澀谷；淺草往澀谷搭銀座線起點直達終點超輕鬆。</span></li>
+          <li><span class="num-circle circle-pink">✓</span><span><strong>善用綠色車廂：</strong>搭 JR 總武快速往返成田或鎌倉（約 70 分鐘），可刷 Suica 升等 4、5 號車廂 Green Car 坐得更舒服。</span></li>
+        </ul>
+      </div>
+
+      <div class="section-box box-blue">
+        <div class="section-badge badge-blue">❄️ 12 月冬遊與時段須知 <span class="badge-check">✓</span></div>
+        <ul class="num-list">
+          <li><span class="num-circle circle-blue">✓</span><span><strong>天黑非常早：</strong>12 月東京約 16:28 日落，鎌倉、江之島與富士山拍照請把握白天至 15:30 光線。</span></li>
+          <li><span class="num-circle circle-blue">✓</span><span><strong>洋蔥式穿搭：</strong>室外乾冷（市區 4–12°C、富士山 -2～8°C），但電車與百貨暖氣超強，方便穿脫的外套最實用。</span></li>
+          <li><span class="num-circle circle-blue">✓</span><span><strong>東京車站順序：</strong>動漫街（Character Street）約 20:30 打烊、拉麵街營業至 23:00，建議先逛動漫與伴手禮再安心吃拉麵。</span></li>
+          <li><span class="num-circle circle-blue">✓</span><span><strong>隨身百圓硬幣：</strong>小網神社參拜洗錢、SHIBUYA SKY 46F 寄物櫃（100 円退幣）、鎌倉小店與食券機常需現金。</span></li>
+        </ul>
+      </div>
+
+      <div class="section-box box-amber">
+        <div class="section-badge badge-amber-soft">📝 出發前 3 項最後校對</div>
+        <ol class="num-list">
+          <li><span class="num-circle circle-amber">1</span><span>確認 12/19 <strong>SHIBUYA SKY（預計 15:30）</strong>搶票完成，準時赴 <strong>13:30 敘敘苑 澀谷店</strong>，並留時間逛 21:00 打烊的六本木聖誕市集。</span></li>
+          <li><span class="num-circle circle-amber">2</span><span>確認 12/21 <strong>富士山一日遊</strong>東京車站集合點，12/20＆12/21 兩晚都可彈性安排東京車站一番街與丸之內聖誕點燈！</span></li>
+          <li><span class="num-circle circle-amber">3</span><span>點擊上方「🏨 飯店卡」已內建 <strong>Provence Hotel 錦糸町</strong>日文地址（江東橋 4-22-5），搭車或迷路一鍵給司機看！</span></li>
+        </ol>
+      </div>
+
+      <div class="closing-banner">
+        <h3>開心出發，暢遊冬日東京！ 🇯🇵 ❄️ ✨</h3>
+        <p>2026/12/18 – 12/22 ・ Provence Hotel 錦糸町・新宿・淺草・澀谷・六本木・鎌倉・富士山</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Dark Navy Bottom Dock (Flip Mode) -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="簡報翻頁導覽">
+    <div class="pill-tabs" id="pillTabs">
+      <button class="pill-tab active" data-slide="1" onclick="goToSlide(1)">封面</button>
+      <button class="pill-tab" data-slide="2" onclick="goToSlide(2)">總覽</button>
+      <button class="pill-tab" data-slide="3" onclick="goToSlide(3)">D1 12/18</button>
+      <button class="pill-tab" data-slide="4" onclick="goToSlide(4)">D2 12/19</button>
+      <button class="pill-tab" data-slide="5" onclick="goToSlide(5)">D3 12/20</button>
+      <button class="pill-tab" data-slide="6" onclick="goToSlide(6)">D4 12/21</button>
+      <button class="pill-tab" data-slide="7" onclick="goToSlide(7)">D5 12/22</button>
+      <button class="pill-tab" data-slide="8" onclick="goToSlide(8)">預約</button>
+      <button class="pill-tab" data-slide="9" onclick="goToSlide(9)">必備清單</button>
+      <button class="pill-tab" data-slide="10" onclick="goToSlide(10)">注意事項</button>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" type="button" onclick="stepSlide(-1)" disabled>◀ 上一頁</button>
+      <div class="nav-status" id="navStatus"><span class="num-gold">1 / 10</span> ・ 封面</div>
+      <button class="nav-btn" id="nextBtn" type="button" onclick="stepSlide(1)">下一頁 ▶</button>
+    </div>
+  </nav>
+
+  <!-- Hotel & Kinshicho Base Modal -->
+  <div class="modal-backdrop" id="hotelModal" onclick="handleModalBackdrop(event)">
+    <div class="hotel-modal" role="dialog" aria-modal="true" aria-labelledby="hotelModalTitle">
+      <div class="modal-head">
+        <h2 id="hotelModalTitle">🏨 飯店地址卡 &amp; 錦糸町基地</h2>
+        <button class="modal-close" type="button" onclick="closeHotelModal()" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="jp-card">
+          <div class="jp-label">🇯🇵 給日本計程車司機看</div>
+          <div class="jp-hotel" id="modalHotelTitle">Provence Hotel 錦糸町（プロヴァンスホテル 錦糸町）</div>
+          <div class="jp-addr" id="modalHotelAddr">〒130-0022 東京都墨田区江東橋 4-22-5 までお願いします</div>
+          <div class="jp-hint">🚃 JR 總武線快速 / 東京 Metro 半藏門線「錦糸町駅」徒歩約 4–5 分</div>
+        </div>
+
+        <div class="edit-box">
+          <label for="hotelNameInput">✏️ 飯店名稱（已預設 Provence Hotel，可依需求修改）</label>
+          <input id="hotelNameInput" type="text" placeholder="Provence Hotel 錦糸町（プロヴァンスホテル 錦糸町）" />
+          <label for="hotelAddrInput">📍 飯店日文地址</label>
+          <input id="hotelAddrInput" type="text" placeholder="〒130-0022 東京都墨田区江東橋 4-22-5" />
+        </div>
+
+        <div class="mall-mini">
+          <strong>🛍️ 錦糸町三大商場速查</strong>
+          ・<strong>Arcakit（北口）</strong>：10:00–21:00｜4F 超大型 UNIQLO（免稅）、5F 阿卡將、7F 大創、B1 Life 超市 09:30 開<br />
+          ・<strong>PARCO（南口）</strong>：10:00–21:00｜B1 西友超市 24H<br />
+          ・<strong>Termina（站直結）</strong>：10:00–21:00｜Yodobashi 09:30 開
+        </div>
+
+        <div class="modal-actions">
+          <button class="m-action" type="button" onclick="saveHotelInfo()">💾 儲存修改</button>
+          <button class="m-action" type="button" onclick="copyHotelAddr()">📋 複製日文地址</button>
+          <a class="m-action primary" id="modalMapLink" href="https://www.google.com/maps/search/?api=1&query=Provence+Hotel+4-22-5+Kotobashi+Sumida+Tokyo" target="_blank" rel="noopener">📍 開啟 Google Maps 導航</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TOTAL_SLIDES = 10;
+    const STORAGE_KEY = 'tokyo_winter_5d4n_checks_v1';
+    const HOTEL_KEY = 'tokyo_winter_5d4n_hotel_v1';
+
+    let currentSlide = 1;
+    let isScrollMode = false;
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pillTabs = Array.from(document.querySelectorAll('.pill-tab'));
+    const modeBtn = document.getElementById('modeBtn');
+    const navStatus = document.getElementById('navStatus');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateNavUI(num) {
+      currentSlide = num;
+      const slideEl = slides[num - 1];
+      const label = slideEl ? slideEl.dataset.label : '';
+      navStatus.innerHTML = `<span class="num-gold">${num} / ${TOTAL_SLIDES}</span> ・ ${label}`;
+      prevBtn.disabled = num <= 1;
+      nextBtn.disabled = num >= TOTAL_SLIDES;
+      pillTabs.forEach(tab => {
+        const active = Number(tab.dataset.slide) === num;
+        tab.classList.toggle('active', active);
+        if (active) {
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+
+    function goToSlide(num) {
+      const target = Math.max(1, Math.min(TOTAL_SLIDES, num));
+      if (isScrollMode) {
+        updateNavUI(target);
+        const el = document.getElementById(`slide-${target}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      slides.forEach(s => s.classList.toggle('active', Number(s.dataset.slide) === target));
+      updateNavUI(target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    function toggleMode() {
+      isScrollMode = !isScrollMode;
+      document.body.classList.toggle('scroll-mode', isScrollMode);
+      modeBtn.classList.toggle('is-scroll', isScrollMode);
+      modeBtn.textContent = isScrollMode ? '📖 翻頁版' : '📜 捲動版';
+      if (isScrollMode) {
+        const el = document.getElementById(`slide-${currentSlide}`);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        showToast('已切換至捲動總覽版');
+      } else {
+        goToSlide(currentSlide);
+        showToast('已切換至翻頁簡報版');
+      }
+    }
+
+    // Keyboard navigation (ignore when typing in input)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHotelModal();
+        return;
+      }
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (isScrollMode) return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+
+    // Touch swipe in Flip mode
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const stage = document.getElementById('stage');
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      if (isScrollMode) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentSlide < TOTAL_SLIDES) stepSlide(1);
+        if (dx > 0 && currentSlide > 1) stepSlide(-1);
+      }
+    }, { passive: true });
+
+    // Persistent Checklists
+    function loadSavedChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    }
+
+    function saveChecks(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function updateChecklistUI(listName) {
+      const container = document.querySelector(`.checklist[data-list="${listName}"]`);
+      if (!container) return;
+      const boxes = Array.from(container.querySelectorAll('input[type="checkbox"]'));
+      const checkedCount = boxes.filter(b => b.checked).length;
+      const total = boxes.length;
+      const pct = total ? Math.round((checkedCount / total) * 100) : 0;
+
+      boxes.forEach(b => b.closest('.check-row').classList.toggle('checked', b.checked));
+      const bar = document.getElementById(listName === 'booking' ? 'bookingProgressBar' : 'packingProgressBar');
+      const txt = document.getElementById(listName === 'booking' ? 'bookingProgressText' : 'packingProgressText');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${checkedCount}/${total}`;
+    }
+
+    function initChecklists() {
+      const saved = loadSavedChecks();
+      document.querySelectorAll('.checklist input[type="checkbox"]').forEach(box => {
+        const key = box.dataset.key;
+        box.checked = (key in saved) ? Boolean(saved[key]) : box.defaultChecked;
+        box.addEventListener('change', () => {
+          const current = loadSavedChecks();
+          current[key] = box.checked;
+          saveChecks(current);
+          updateChecklistUI(box.closest('.checklist').dataset.list);
+        });
+      });
+      updateChecklistUI('booking');
+      updateChecklistUI('packing');
+    }
+
+    function resetChecklist(listName) {
+      const container = document.querySelector(`.checklist[data-list="${listName}"]`);
+      if (!container) return;
+      const current = loadSavedChecks();
+      container.querySelectorAll('input[type="checkbox"]').forEach(box => {
+        box.checked = false;
+        delete current[box.dataset.key];
+      });
+      saveChecks(current);
+      updateChecklistUI(listName);
+      showToast('已重設本頁勾選');
+    }
+
+    // Editable Hotel Card (Default: Provence Hotel Kinshicho)
+    const DEFAULT_HOTEL_NAME = 'Provence Hotel 錦糸町';
+    const DEFAULT_HOTEL_JP = 'Provence Hotel 錦糸町（プロヴァンスホテル 錦糸町）';
+    const DEFAULT_HOTEL_ADDR = '〒130-0022 東京都墨田区江東橋 4-22-5';
+
+    function applyHotelInfo(data) {
+      const name = (data.name || '').trim();
+      const addr = (data.addr || '').trim();
+      document.getElementById('coverHotelName').textContent = name || DEFAULT_HOTEL_NAME;
+      document.getElementById('modalHotelTitle').textContent = name || DEFAULT_HOTEL_JP;
+      document.getElementById('modalHotelAddr').textContent = `${addr || DEFAULT_HOTEL_ADDR} までお願いします`;
+      const q = encodeURIComponent(name ? `${name} ${addr || DEFAULT_HOTEL_ADDR}` : 'Provence Hotel 4-22-5 Kotobashi Sumida Tokyo');
+      document.getElementById('modalMapLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    }
+
+    function loadHotelInfo() {
+      try {
+        const data = JSON.parse(localStorage.getItem(HOTEL_KEY) || '{}');
+        document.getElementById('hotelNameInput').value = data.name || '';
+        document.getElementById('hotelAddrInput').value = data.addr || '';
+        applyHotelInfo(data);
+      } catch {}
+    }
+
+    function saveHotelInfo() {
+      const data = {
+        name: document.getElementById('hotelNameInput').value.trim(),
+        addr: document.getElementById('hotelAddrInput').value.trim()
+      };
+      try { localStorage.setItem(HOTEL_KEY, JSON.stringify(data)); } catch {}
+      applyHotelInfo(data);
+      showToast('已儲存飯店資訊');
+    }
+
+    function copyHotelAddr() {
+      const title = document.getElementById('modalHotelTitle').textContent;
+      const addr = document.getElementById('modalHotelAddr').textContent;
+      copyText(`${title} ${addr}`, '已複製飯店地址');
+    }
+
+    // Modal & Toast
+    function openHotelModal() {
+      document.getElementById('hotelModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeHotelModal() {
+      document.getElementById('hotelModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'hotelModal') closeHotelModal();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch {
+        showToast('請長按地址手動複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    initChecklists();
+    loadHotelInfo();
+    updateNavUI(1);
+  </script>
+</body>
+</html>
