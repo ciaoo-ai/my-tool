@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026 日本退稅新制手把手教學｜成田機場 T1 實戰攻略</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      background:
+        radial-gradient(circle at 16% 10%, #fde6dc 0%, transparent 48%),
+        radial-gradient(circle at 86% 22%, #fef2cf 0%, transparent 48%),
+        linear-gradient(180deg, #fceee8 0%, #faf4ee 52%, #f2ece3 100%);
+      background-attachment: fixed;
+      padding: 72px 12px 136px;
+      line-height: 1.55;
+    }
+
+    body.scroll-mode { padding-bottom: 48px; }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(480px, calc(100% - 20px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      padding: 7px 10px 7px 14px;
+      box-shadow: 0 10px 26px rgba(95, 28, 34, 0.11);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 13.5px;
+      color: #4a1525;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #c81e3a;
+      background: #ffe8ec;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .top-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .top-btn:active { transform: scale(0.95); }
+
+    .btn-wifi {
+      background: linear-gradient(180deg, #ffe483 0%, #f5b935 100%);
+      color: #3f1422;
+      box-shadow: 0 2px 8px rgba(245, 185, 53, 0.34);
+    }
+
+    .btn-mode {
+      background: #f1f5f9;
+      color: #4a1525;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-mode.is-scroll {
+      background: #4a1525;
+      color: #fff;
+      border-color: #4a1525;
+    }
+
+    .btn-pdf {
+      background: #f1f5f9;
+      color: #4a1525;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Stage & Slides */
+    .stage {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      position: relative;
+      display: none;
+      min-height: 680px;
+      background: linear-gradient(180deg, #fff0eb 0%, #fffaf7 22%, #fffdf9 78%, #fef3dc 100%);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 18px 40px rgba(74, 21, 37, 0.10), 0 2px 8px rgba(74, 21, 37, 0.05);
+      overflow: hidden;
+      scroll-margin-top: 76px;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideFade 0.24s ease;
+    }
+
+    body.scroll-mode .slide {
+      display: block;
+      min-height: auto;
+      margin-bottom: 22px;
+      animation: none;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(74, 21, 37, 0.09);
+      color: #7c233a;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #4a1525;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(74, 21, 37, 0.18);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffe483;
+    }
+
+    .page-title {
+      margin: 10px 0 9px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #4a1525;
+      line-height: 1.24;
+    }
+
+    .gold-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffe784 0%, #f7c744 100%);
+      color: #3f1422;
+      font-size: 12.8px;
+      font-weight: 800;
+      padding: 6px 17px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #d99d1e, 0 6px 14px rgba(245, 185, 53, 0.25);
+    }
+
+    /* Alert Banner */
+    .iron-rule {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #881337;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    /* Cards & Boxes */
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(74, 21, 37, 0.08);
+      border-left: 4px solid #c81e3a;
+      border-radius: 15px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 12px rgba(74, 21, 37, 0.05);
+    }
+
+    .info-card.gold { border-left-color: #ea8c00; background: #fffdf5; }
+    .info-card.blue { border-left-color: #2563eb; background: #f8fbff; }
+    .info-card.green { border-left-color: #16a34a; background: #f3fcf6; }
+    .info-card.red { border-left-color: #e11d48; background: #fff6f7; }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #4a1525;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .c-red { background: #ffe4e6; color: #be123c; }
+    .c-amber { background: #fef3c7; color: #92400e; }
+    .c-green { background: #dcfce7; color: #15803d; }
+    .c-blue { background: #dbeafe; color: #1d4ed8; }
+
+    .card-text {
+      margin: 0;
+      font-size: 12.8px;
+      color: #334155;
+    }
+
+    .card-list {
+      margin: 6px 0 0;
+      padding-left: 17px;
+      font-size: 12.6px;
+      color: #334155;
+    }
+
+    .card-list li { margin-bottom: 4px; }
+    .card-list li:last-child { margin-bottom: 0; }
+
+    /* 4-Step Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .flow-step {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(74, 21, 37, 0.09);
+      border-radius: 14px;
+      padding: 11px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 10px rgba(74, 21, 37, 0.05);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .flow-step:hover { transform: translateY(-1px); border-color: #f59e0b; }
+
+    .flow-num {
+      display: inline-block;
+      background: #4a1525;
+      color: #ffe483;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .flow-t { font-size: 13.5px; font-weight: 900; color: #4a1525; }
+    .flow-s { font-size: 11.3px; color: #64748b; margin-top: 2px; }
+
+    /* WiFi Copy Box */
+    .wifi-box {
+      margin-top: 8px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+
+    .wifi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .wifi-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      padding: 3px 8px;
+      border-radius: 7px;
+      color: #1e3a8a;
+      word-break: break-all;
+    }
+
+    .mini-copy {
+      flex-shrink: 0;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Traffic Light Cards */
+    .light-card {
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1.5px solid transparent;
+    }
+
+    .light-green { background: #ecfdf5; border-color: #6ee7b7; }
+    .light-red { background: #fff1f2; border-color: #fda4af; }
+
+    .light-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .light-green .light-head { color: #065f46; }
+    .light-red .light-head { color: #9f1239; }
+
+    /* Q&A */
+    .qa-item {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(74, 21, 37, 0.08);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .qa-q {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #4a1525;
+      margin-bottom: 4px;
+    }
+
+    .qa-a {
+      font-size: 12.5px;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Checklist */
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #4a1525;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(74, 21, 37, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #c81e3a);
+      transition: width 0.25s ease;
+    }
+
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(74, 21, 37, 0.09);
+      border-radius: 13px;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      border: 2px solid #94a3b8;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .check-row input[type="checkbox"]:checked {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+
+    .check-row input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .check-row.checked .check-title {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .check-title { font-size: 13.3px; font-weight: 700; color: #4a1525; }
+    .check-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .nav-portal {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #4a1525;
+      color: #fff;
+      font-size: 12.8px;
+      font-weight: 800;
+      padding: 11px 10px;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(74, 21, 37, 0.2);
+    }
+
+    .nav-portal.teal { background: #0d7a70; }
+
+    /* Bottom Dock */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(480px, calc(100% - 20px));
+      background: rgba(74, 21, 37, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 9px 10px 10px;
+      box-shadow: 0 14px 36px rgba(52, 12, 24, 0.36);
+    }
+
+    body.scroll-mode .bottom-nav { display: none; }
+
+    .pill-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pill-tabs::-webkit-scrollbar { display: none; }
+
+    .pill-tab {
+      flex: 0 0 auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-tab.active {
+      background: #f5b935;
+      color: #3f1422;
+      font-weight: 800;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .nav-status { font-size: 13px; font-weight: 800; color: #fff; }
+    .nav-status .num-gold { color: #ffe483; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(40, 10, 20, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #4a1525 0%, #9f1239 100%);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 { margin: 0; font-size: 16px; font-weight: 900; }
+
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 18px; }
+
+    .jp-checkout {
+      background: #fffbeb;
+      border: 2px solid #f5b935;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .jp-checkout .big { font-size: 24px; font-weight: 900; color: #4a1525; }
+    .jp-checkout .sub { font-size: 12.5px; color: #92400e; margin-top: 3px; font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      bottom: 118px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(74, 21, 37, 0.96);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1200;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 420px) {
+      .topbar { padding: 6px 8px 6px 12px; }
+      .brand { font-size: 12.5px; }
+      .top-btn { padding: 5px 8px; font-size: 11.3px; }
+      .slide { padding: 22px 14px 20px; }
+      .page-title { font-size: 22px; }
+    }
+
+    @page { size: A4 portrait; margin: 8mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body, body.scroll-mode { background: #fff !important; padding: 0 !important; }
+      .topbar, .bottom-nav, .modal-backdrop, .toast, .mini-copy { display: none !important; }
+      .stage { max-width: 100% !important; }
+      .slide {
+        display: block !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: 1.5px solid #f2cfd7 !important;
+        margin: 0 0 8mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand" onclick="goToSlide(1)">
+      <span class="brand-tag">TAX</span>
+      <span>2026 日本退稅教學</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn btn-wifi" type="button" onclick="openWifiModal()">📶 機場Wi-Fi</button>
+      <button class="top-btn btn-mode" id="modeBtn" type="button" onclick="toggleMode()">📜 捲動版</button>
+      <button class="top-btn btn-pdf" type="button" onclick="window.print()">🖨️ 存PDF</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- ==================== 1 / 6: OVERVIEW ==================== -->
+    <section class="slide active" id="slide-1" data-slide="1" data-label="新制總覽">
+      <div class="page-num">1 / 6</div>
+      <div class="page-header">
+        <div class="kicker">JAPAN TAX-FREE 2026</div>
+        <h1 class="page-title">2026 日本退稅新制攻略</h1>
+        <div class="gold-pill">2026/11/1 全面上路・成田機場 T1 實戰版</div>
+      </div>
+
+      <div class="iron-rule">
+        <span>🚨</span>
+        <span><strong>核心大改變：全面改為「先付後退」！</strong><br />店內先付含稅全額 → 離境當天<strong>託運行李前先在成田 T1 4F 海關確認拿綠燈</strong> → 退稅才會入帳！</span>
+      </div>
+
+      <div class="card-stack">
+        <div class="info-card">
+          <div class="card-title">📌 2026 新制 4 大關鍵改變 <span class="chip c-red">必讀</span></div>
+          <ul class="card-list">
+            <li><strong>先付含稅價、機場海關確認後退款：</strong>不再於結帳時直接折抵現金。</li>
+            <li><strong>取消「一般品 vs. 消耗品」分類與 50 萬上限：</strong>衣物、家電、藥妝、零食合併計算，同日同店未稅滿 <strong>5,000 日圓</strong>即可退稅！</li>
+            <li><strong>取消強制塑膠密封袋：</strong>行李更好塞、不用再怕壓破密封袋！</li>
+            <li><strong>離境前一律不可拆封使用：</strong>包含衣服與零食，沒離開日本前通通不能穿、不能吃。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <button class="flow-step" type="button" onclick="goToSlide(2)">
+          <span class="flow-num">STEP 1–2</span>
+          <div class="flow-t">🛍️ 出發前＆市區結帳</div>
+          <div class="flow-s">填 VJW、現穿分開結、掃碼綁信用卡</div>
+        </button>
+        <button class="flow-step" type="button" onclick="goToSlide(3)">
+          <span class="flow-num">STEP 3–4</span>
+          <div class="flow-t">✈️ 成田 T1 海關確認</div>
+          <div class="flow-s">先查驗再託運！Wi-Fi 密碼＆機台位置</div>
+        </button>
+        <button class="flow-step" type="button" onclick="goToSlide(4)">
+          <span class="flow-num">STEP 5</span>
+          <div class="flow-t">🟢 綠燈紅燈＆領款</div>
+          <div class="flow-s">抽到紅燈免慌張、信用卡 vs 現金機</div>
+        </button>
+        <button class="flow-step" type="button" onclick="goToSlide(5)">
+          <span class="flow-num">Q&amp;A</span>
+          <div class="flow-t">💡 常見問題＆核對表</div>
+          <div class="flow-s">機場免稅店差異、收據不見、防漏打勾</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2 / 6: BEFORE TRIP & SHOPPING ==================== -->
+    <section class="slide" id="slide-2" data-slide="2" data-label="購物結帳">
+      <div class="page-num">2 / 6</div>
+      <div class="page-header">
+        <div class="kicker">STEP 1 &amp; 2 ・ SHOPPING</div>
+        <h2 class="page-title">出發前準備 ＆ 市區購物結帳</h2>
+        <div class="gold-pill">UNIQLO・新宿百貨・藥妝店照著做就對</div>
+      </div>
+
+      <div class="card-stack">
+        <div class="info-card blue">
+          <div class="card-title">1️⃣ 台灣出發前先做好 <span class="chip c-blue">5 分鐘</span></div>
+          <ul class="card-list">
+            <li>登入 <strong>Visit Japan Web</strong>（vjw.digital.go.jp）填妥護照、航班與飯店資料，開啟<strong>免稅 QR Code</strong> 並截圖入境 QR Code。</li>
+            <li>準備一張常用的<strong>海外回饋信用卡</strong>，用來綁定退稅退款最省事。</li>
+          </ul>
+        </div>
+
+        <div class="info-card red">
+          <div class="card-title">2️⃣ UNIQLO「現穿 vs 退稅」分開結！ <span class="chip c-red">超重要</span></div>
+          <p class="card-text">Day 1 在錦糸町 Arcakit UNIQLO 若買了打算這幾天去富士山<strong>馬上穿的發熱衣或羽絨衣</strong>，請單獨結帳（付含稅價不辦退稅），其餘帶回台灣的新衣服才報退稅，否則抽查被發現已穿過或剪吊牌，整筆退稅會作廢！</p>
+        </div>
+
+        <div class="info-card gold">
+          <div class="card-title">3️⃣ 結帳櫃檯怎麼說＆怎麼做 <span class="chip c-amber">滿 5,000 円</span></div>
+          <ul class="card-list">
+            <li>告知店員：<strong>「Tax-Free, please（免税お願いします）」</strong>並出示<strong>護照正本</strong>（部分店家可用 VJW 免稅 QR Code）。</li>
+            <li>現場支付<strong>含稅全額</strong>，妥善收好<strong>收據＋退稅說明單（含 QR Code）</strong>。</li>
+            <li><strong>當晚回飯店用手機掃說明單 QR Code</strong>（常見如 J-TaxRefund / Global Blue / PIE VAT），輸入信用卡號或電子支付綁定退款帳戶（不同平台各綁一次即可，收據記得拍照留底！）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3 / 6: PACKING & NARITA T1 ==================== -->
+    <section class="slide" id="slide-3" data-slide="3" data-label="成田T1流程">
+      <div class="page-num">3 / 6</div>
+      <div class="page-header">
+        <div class="kicker">STEP 3 &amp; 4 ・ NARITA T1</div>
+        <h2 class="page-title">打包 ＆ 成田機場 T1 海關確認</h2>
+        <div class="gold-pill">長榮 BR197 返台必看・順序絕對不能反！</div>
+      </div>
+
+      <div class="iron-rule">
+        <span>⚠️</span>
+        <span><strong>最高鐵律：先辦海關確認（拿綠燈）→ 再去長榮櫃檯託運行李！</strong><br />只要先把行李託運出去或過了安檢，就完全無法補辦退稅！</span>
+      </div>
+
+      <div class="card-stack">
+        <div class="info-card gold">
+          <div class="card-title">🧳 12/21 前一晚打包秘訣</div>
+          <ul class="card-list">
+            <li>所有退稅商品集中放在<strong>行李箱最上層或獨立提袋</strong>，抽查時一拉拉鍊就能拿出來。</li>
+            <li>超過 100ml 的退稅液體／乳液／果凍一樣先放好拿取處，<strong>拿到綠燈後再拉上行李箱去託運</strong>！</li>
+          </ul>
+        </div>
+
+        <div class="info-card blue">
+          <div class="card-title">📱 方法 A｜手機連海關 Wi-Fi 免排隊 <span class="chip c-blue">最推薦</span></div>
+          <p class="card-text">抵達 <strong>成田第一航廈 4F 出發大廳（安檢前）</strong>，手機連上海關專用 Wi-Fi 後打開 Visit Japan Web 即可線上送出免稅確認：</p>
+          <div class="wifi-box">
+            <div><strong>Wi-Fi 名稱 (SSID)：</strong></div>
+            <div class="wifi-row">
+              <span class="wifi-code">Customs_WiFi_For_TaxRefund</span>
+              <button class="mini-copy" type="button" onclick="copyText('Customs_WiFi_For_TaxRefund', '已複製 Wi-Fi 名稱')">複製</button>
+            </div>
+            <div style="margin-top:6px;"><strong>Wi-Fi 密碼：</strong></div>
+            <div class="wifi-row">
+              <span class="wifi-code">jcustoms</span>
+              <button class="mini-copy" type="button" onclick="copyText('jcustoms', '已複製 Wi-Fi 密碼')">複製</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="card-title">🖥️ 方法 B｜現場海關 Kiosk 自助機</div>
+          <p class="card-text">前往 <strong>T1 4F 中央大樓（安檢前）</strong>的「Customs Tax Refund Kiosk（海關免稅辦理終端機）」，將<strong>護照正本</strong>放上掃描區即可讀取全部退稅紀錄。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4 / 6: LIGHTS & REFUND ==================== -->
+    <section class="slide" id="slide-4" data-slide="4" data-label="燈號與領款">
+      <div class="page-num">4 / 6</div>
+      <div class="page-header">
+        <div class="kicker">STEP 5 ・ RESULT &amp; REFUND</div>
+        <h2 class="page-title">綠燈 / 紅燈處理 ＆ 怎麼領錢</h2>
+        <div class="gold-pill">看到紅燈別緊張・只是抽查商品而已</div>
+      </div>
+
+      <div class="card-stack">
+        <div class="light-card light-green">
+          <div class="light-head">🟢 綠燈（Complete / 確認完成）</div>
+          <p class="card-text"><strong>免抽查直接過關！</strong> 把行李箱拉鍊拉好，直接前往<strong>長榮航空 BR197 櫃檯託運行李</strong>、過安檢出境即可。</p>
+        </div>
+
+        <div class="light-card light-red">
+          <div class="light-head">🔴 紅燈（Not Complete / 需實物查驗）</div>
+          <p class="card-text"><strong>不是退稅失敗！</strong> 只是系統隨機抽查（或單筆金額高／同品項買很多）。帶著<strong>護照＋退稅商品</strong>走到旁邊<strong>人工海關櫃檯</strong>給海關人員瞄一眼未拆封商品，確認完畢就能去託運行李！</p>
+        </div>
+
+        <div class="info-card green">
+          <div class="card-title">💳 綁定信用卡／行動支付退款 <span class="chip c-green">免排隊最輕鬆</span></div>
+          <p class="card-text">拿完綠燈在機場就<strong>完全結束</strong>！稅款會依退稅平台作業時間（約 <strong>3～14 個工作天</strong>）自動刷退回您的信用卡帳單（部分平台會扣少許手續費）。</p>
+        </div>
+
+        <div class="info-card gold">
+          <div class="card-title">💴 想在機場領日圓現金（限支援平台）</div>
+          <p class="card-text">先完成上述海關綠燈確認後，持護照到成田 T1 現金退稅機掃描領鈔：</p>
+          <ul class="card-list">
+            <li><strong>安檢前：</strong>4F 中央大樓（<em>Self Tax Refund</em>，約 06:00–24:00）</li>
+            <li><strong>安檢後：</strong>3F 國際管制區南／北翼（<em>CASH JAPAN</em>，24 小時）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5 / 6: Q&A ==================== -->
+    <section class="slide" id="slide-5" data-slide="5" data-label="常見 Q&A">
+      <div class="page-num">5 / 6</div>
+      <div class="page-header">
+        <div class="kicker">FAQ &amp; TIPS</div>
+        <h2 class="page-title">常見 5 大退稅 Q&amp;A</h2>
+        <div class="gold-pill">把容易搞混的細節一次釐清</div>
+      </div>
+
+      <div class="card-stack">
+        <div class="qa-item">
+          <div class="qa-q">Q1：過安檢後在機場免稅店買的 ROYCE、白色戀人也要辦這些嗎？</div>
+          <p class="qa-a"><strong>完全不用！</strong> 過海關安檢後的「機場管制區免稅店」依然直接用免稅價結帳，買完直接提上飛機就好。</p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q2：12/22 回程班機 14:00 起飛，建議幾點到成田 T1？</div>
+          <p class="qa-a">多了海關退稅確認且 12 月下旬人潮較多，建議 <strong>11:00～11:30 抵達成田 T1</strong>（從錦糸町搭約 09:30～10:00 的 JR 總武快速直達班次最安心）。</p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q3：一家人買的東西可以湊單滿 5,000 日圓嗎？</div>
+          <p class="qa-a"><strong>可以！</strong> 由同一人出示護照合併結帳即可，但到機場過海關確認時須由<strong>該本護照本人</strong>掃描，且若抽到紅燈該筆所有商品都要在場。</p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q4：收據不小心弄丟怎麼辦？</div>
+          <p class="qa-a">購物紀錄已電子化綁在護照上，海關掃護照仍讀得到；但怕忘記是哪家退稅平台綁信用卡，<strong>結帳拿到收據與說明單當下立刻拍照留存</strong>最保險！</p>
+        </div>
+
+        <div class="qa-item">
+          <div class="qa-q">Q5：退稅的 10% 會全額退嗎？</div>
+          <p class="qa-a">食品飲料稅率為 8%、衣物藥妝為 10%；若透過百貨或第三方退稅代辦（如 Global Blue 等），可能會酌收手續費，實際入帳會略低於 10%。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6 / 6: CHECKLIST & PORTALS ==================== -->
+    <section class="slide" id="slide-6" data-slide="6" data-label="防漏核對">
+      <div class="page-num">6 / 6</div>
+      <div class="page-header">
+        <div class="kicker">TAX-FREE CHECKLIST</div>
+        <h2 class="page-title">退稅行動防漏核對表</h2>
+        <div class="gold-pill">照順序打勾，退稅百分百不失敗！</div>
+      </div>
+
+      <div class="info-card gold" style="margin-bottom:14px;">
+        <div class="progress-header">
+          <span>完成進度</span>
+          <div class="progress-track"><div class="progress-fill" id="taxProgressBar"></div></div>
+          <span id="taxProgressText">0/6</span>
+        </div>
+
+        <div class="checklist" id="taxChecklist">
+          <label class="check-row">
+            <input type="checkbox" data-key="tx-1" />
+            <div>
+              <div class="check-title">出發前填好 Visit Japan Web 並備妥護照正本</div>
+              <div class="check-sub">建議開通免稅 QR Code 與備妥一張常用海外信用卡</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="tx-2" />
+            <div>
+              <div class="check-title">市區「現穿／現吃」與「退稅商品」分開結帳</div>
+              <div class="check-sub">尤其是 Day 1 UNIQLO 買去富士山現穿的保暖衣</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="tx-3" />
+            <div>
+              <div class="check-title">收據＋說明單拍照留底，並掃 QR Code 綁定退款信用卡</div>
+              <div class="check-sub">當晚回 Provence Hotel 就先綁好最輕鬆</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="tx-4" />
+            <div>
+              <div class="check-title">退稅品保持全新未拆封，集中放行李箱最上層</div>
+              <div class="check-sub">方便萬一抽到紅燈快速開箱查驗</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="tx-5" />
+            <div>
+              <div class="check-title">抵成田 T1 先到 4F 安檢前海關確認，拿到 🟢 綠燈！</div>
+              <div class="check-sub">連專用 Wi-Fi 用 VJW 或掃現場 Kiosk（務必在託運前！）</div>
+            </div>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" data-key="tx-6" />
+            <div>
+              <div class="check-title">拿完綠燈後再去長榮 BR197 櫃檯託運＆逛免稅店</div>
+              <div class="check-sub">若領現金記得到 4F 安檢前或 3F 安檢後現金退稅機領鈔</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="link-grid">
+        <a class="nav-portal" href="https://ciaoo-ai.github.io/my-tool/">📅 回到五日主行程</a>
+        <a class="nav-portal teal" href="https://ciaoo-ai.github.io/my-tool/toilet.html">🚻 開啟廁所速查</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Dock -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="退稅教學翻頁導覽">
+    <div class="pill-tabs" id="pillTabs">
+      <button class="pill-tab active" data-slide="1" onclick="goToSlide(1)">新制總覽</button>
+      <button class="pill-tab" data-slide="2" onclick="goToSlide(2)">購物結帳</button>
+      <button class="pill-tab" data-slide="3" onclick="goToSlide(3)">成田T1流程</button>
+      <button class="pill-tab" data-slide="4" onclick="goToSlide(4)">綠燈/紅燈</button>
+      <button class="pill-tab" data-slide="5" onclick="goToSlide(5)">常見Q&amp;A</button>
+      <button class="pill-tab" data-slide="6" onclick="goToSlide(6)">防漏核對</button>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" type="button" onclick="stepSlide(-1)" disabled>◀ 上一頁</button>
+      <div class="nav-status" id="navStatus"><span class="num-gold">1 / 6</span> ・ 新制總覽</div>
+      <button class="nav-btn" id="nextBtn" type="button" onclick="stepSlide(1)">下一頁 ▶</button>
+    </div>
+  </nav>
+
+  <!-- Airport Wi-Fi & Checkout Phrase Modal -->
+  <div class="modal-backdrop" id="wifiModal" onclick="if(event.target.id==='wifiModal') closeWifiModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="wifiModalTitle">
+      <div class="modal-head">
+        <h2 id="wifiModalTitle">📶 成田 T1 海關 Wi-Fi ＆ 退稅日語</h2>
+        <button class="modal-close" type="button" onclick="closeWifiModal()" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="jp-checkout">
+          <div class="big">免税お願いします</div>
+          <div class="sub">Men-zei o-ne-gai shi-ma-su（結帳時給店員看：我要辦退稅）</div>
+        </div>
+
+        <div class="wifi-box" style="margin-top:0;">
+          <div><strong>成田 T1 4F（安檢前）海關退稅專用 Wi-Fi</strong></div>
+          <div style="margin-top:6px;">SSID 名稱：</div>
+          <div class="wifi-row">
+            <span class="wifi-code">Customs_WiFi_For_TaxRefund</span>
+            <button class="mini-copy" type="button" onclick="copyText('Customs_WiFi_For_TaxRefund', '已複製 Wi-Fi 名稱')">複製</button>
+          </div>
+          <div style="margin-top:6px;">密碼：</div>
+          <div class="wifi-row">
+            <span class="wifi-code">jcustoms</span>
+            <button class="mini-copy" type="button" onclick="copyText('jcustoms', '已複製 Wi-Fi 密碼')">複製</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TOTAL_SLIDES = 6;
+    const STORAGE_KEY = 'tokyo_taxfree_2026_checks_v1';
+    let currentSlide = 1;
+    let isScrollMode = false;
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pillTabs = Array.from(document.querySelectorAll('.pill-tab'));
+    const modeBtn = document.getElementById('modeBtn');
+    const navStatus = document.getElementById('navStatus');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateNavUI(num) {
+      currentSlide = num;
+      const label = slides[num - 1] ? slides[num - 1].dataset.label : '';
+      navStatus.innerHTML = `<span class="num-gold">${num} / ${TOTAL_SLIDES}</span> ・ ${label}`;
+      prevBtn.disabled = num <= 1;
+      nextBtn.disabled = num >= TOTAL_SLIDES;
+      pillTabs.forEach(tab => {
+        const active = Number(tab.dataset.slide) === num;
+        tab.classList.toggle('active', active);
+        if (active) tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    }
+
+    function goToSlide(num) {
+      const target = Math.max(1, Math.min(TOTAL_SLIDES, num));
+      if (isScrollMode) {
+        updateNavUI(target);
+        const el = document.getElementById(`slide-${target}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      slides.forEach(s => s.classList.toggle('active', Number(s.dataset.slide) === target));
+      updateNavUI(target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSlide(delta) { goToSlide(currentSlide + delta); }
+
+    function toggleMode() {
+      isScrollMode = !isScrollMode;
+      document.body.classList.toggle('scroll-mode', isScrollMode);
+      modeBtn.classList.toggle('is-scroll', isScrollMode);
+      modeBtn.textContent = isScrollMode ? '📖 翻頁版' : '📜 捲動版';
+      if (isScrollMode) {
+        const el = document.getElementById(`slide-${currentSlide}`);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        showToast('已切換至捲動總覽版');
+      } else {
+        goToSlide(currentSlide);
+        showToast('已切換至翻頁教學版');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeWifiModal(); return; }
+      if (isScrollMode) return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    document.getElementById('stage').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    document.getElementById('stage').addEventListener('touchend', (e) => {
+      if (isScrollMode) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentSlide < TOTAL_SLIDES) stepSlide(1);
+        if (dx > 0 && currentSlide > 1) stepSlide(-1);
+      }
+    }, { passive: true });
+
+    // Persistent checklist
+    function updateChecklist() {
+      const boxes = Array.from(document.querySelectorAll('#taxChecklist input[type="checkbox"]'));
+      const done = boxes.filter(b => b.checked).length;
+      boxes.forEach(b => b.closest('.check-row').classList.toggle('checked', b.checked));
+      document.getElementById('taxProgressBar').style.width = `${Math.round((done / boxes.length) * 100)}%`;
+      document.getElementById('taxProgressText').textContent = `${done}/${boxes.length}`;
+    }
+
+    (function initChecks() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+      document.querySelectorAll('#taxChecklist input[type="checkbox"]').forEach(box => {
+        box.checked = Boolean(saved[box.dataset.key]);
+        box.addEventListener('change', () => {
+          saved[box.dataset.key] = box.checked;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch {}
+          updateChecklist();
+        });
+      });
+      updateChecklist();
+    })();
+
+    function openWifiModal() {
+      document.getElementById('wifiModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWifiModal() {
+      document.getElementById('wifiModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast('請手動選取複製'));
+      } else {
+        showToast('請手動選取複製');
+      }
+    }
+
+    updateNavUI(1);
+  </script>
+</body>
+</html>
