@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>東京 5天4夜｜各站與景點廁所位置速查手冊</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", system-ui, -apple-system, sans-serif;
+      color: #1e293b;
+      background:
+        radial-gradient(circle at 15% 10%, #d4f1ee 0%, transparent 48%),
+        radial-gradient(circle at 86% 22%, #e3ecfc 0%, transparent 48%),
+        linear-gradient(180deg, #dcf2f0 0%, #edf6f9 52%, #f4f1ea 100%);
+      background-attachment: fixed;
+      padding: 72px 12px 136px;
+      line-height: 1.55;
+    }
+
+    body.scroll-mode { padding-bottom: 48px; }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(480px, calc(100% - 20px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 999px;
+      padding: 7px 10px 7px 14px;
+      box-shadow: 0 10px 26px rgba(15, 58, 72, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 13.8px;
+      color: #113a4b;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 900;
+      color: #0d7a70;
+      background: #e2f7f4;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .top-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .top-btn:active { transform: scale(0.95); }
+
+    .btn-ask {
+      background: linear-gradient(180deg, #ffe483 0%, #f5b935 100%);
+      color: #113a4b;
+      box-shadow: 0 2px 8px rgba(245, 185, 53, 0.34);
+    }
+
+    .btn-mode {
+      background: #f1f5f9;
+      color: #113a4b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-mode.is-scroll {
+      background: #113a4b;
+      color: #fff;
+      border-color: #113a4b;
+    }
+
+    .btn-pdf {
+      background: #f1f5f9;
+      color: #113a4b;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Stage & Slides */
+    .stage {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      position: relative;
+      display: none;
+      min-height: 680px;
+      background: linear-gradient(180deg, #e1f6f4 0%, #f6fcfc 22%, #fffdf8 78%, #fef3df 100%);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 18px 40px rgba(15, 58, 72, 0.11), 0 2px 8px rgba(15, 58, 72, 0.05);
+      overflow: hidden;
+      scroll-margin-top: 76px;
+    }
+
+    .slide.active {
+      display: block;
+      animation: slideFade 0.24s ease;
+    }
+
+    body.scroll-mode .slide {
+      display: block;
+      min-height: auto;
+      margin-bottom: 22px;
+      animation: none;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-num {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(17, 58, 75, 0.08);
+      color: #1d576b;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #113a4b;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(17, 58, 75, 0.18);
+    }
+
+    .kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6ee7d8;
+    }
+
+    .page-title {
+      margin: 10px 0 9px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #113a4b;
+      line-height: 1.24;
+    }
+
+    .gold-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffe784 0%, #f7c744 100%);
+      color: #113a4b;
+      font-size: 12.8px;
+      font-weight: 800;
+      padding: 6px 17px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #d99d1e, 0 6px 14px rgba(245, 185, 53, 0.25);
+    }
+
+    /* Warning Box */
+    .warn-box {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+
+    .warn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .warn-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .warn-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #7f1d1d;
+      line-height: 1.48;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+
+    .warn-num {
+      flex: 0 0 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Quick Day Grid on Cover */
+    .day-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-jump {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(17, 58, 75, 0.09);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(17, 58, 75, 0.05);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .day-jump:hover { transform: translateY(-1px); border-color: #14b8a6; }
+
+    .day-tag {
+      flex: 0 0 58px;
+      background: #113a4b;
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+      line-height: 1.22;
+    }
+
+    .day-tag strong { display: block; font-size: 12px; }
+    .day-tag span { font-size: 10.5px; color: #99f6e4; font-weight: 600; }
+
+    .dj-body { flex: 1; min-width: 0; }
+    .dj-title { font-size: 13.8px; font-weight: 800; color: #113a4b; }
+    .dj-sub { font-size: 11.5px; color: #52677a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dj-arr { color: #94a3b8; font-size: 17px; font-weight: 700; }
+
+    /* Spot Cards */
+    .spot-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spot-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(17, 58, 75, 0.09);
+      border-left: 4px solid #0d9488;
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 4px 12px rgba(17, 58, 75, 0.05);
+    }
+
+    .spot-card.danger {
+      border-left-color: #e11d48;
+      background: #fff8f8;
+    }
+
+    .spot-card.star {
+      border-left-color: #f59e0b;
+      background: #fffdf5;
+    }
+
+    .spot-card.info {
+      border-left-color: #2563eb;
+    }
+
+    .spot-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .spot-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: #113a4b;
+      line-height: 1.32;
+    }
+
+    .map-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: #e6f7f5;
+      color: #0d6e66;
+      border: 1px solid #99e2d8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .map-btn:hover { background: #ccf0eb; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .tag {
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .t-teal { background: #dcfce7; color: #11663c; }
+    .t-red { background: #ffe4e6; color: #be123c; }
+    .t-amber { background: #fef3c7; color: #92400e; }
+    .t-blue { background: #dbeafe; color: #1d4ed8; }
+
+    .spot-loc {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .spot-tip {
+      margin: 0;
+      font-size: 12.2px;
+      color: #475569;
+      background: rgba(241, 245, 249, 0.72);
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+
+    .spot-card.danger .spot-tip {
+      background: #ffe4e6;
+      color: #881337;
+      font-weight: 600;
+    }
+
+    .spot-card.star .spot-tip {
+      background: #fef9c3;
+      color: #713f12;
+      font-weight: 600;
+    }
+
+    /* Slide 7 Japanese Phrase & Signs */
+    .jp-big-card {
+      background: #fffbeb;
+      border: 2px solid #f5b935;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .jp-big-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9a6700;
+      margin-bottom: 6px;
+    }
+
+    .jp-big-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: #113a4b;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .jp-romaji {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0d7a70;
+      margin-bottom: 4px;
+    }
+
+    .jp-meaning {
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sign-box {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(17, 58, 75, 0.09);
+      border-radius: 14px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .sign-jp { font-size: 17px; font-weight: 900; color: #113a4b; }
+    .sign-zh { font-size: 11.8px; color: #52677a; margin-top: 2px; }
+
+    .rules-box {
+      background: #eef6fe;
+      border: 1.5px solid #9ec8f5;
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+
+    .rules-box h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #113a4b;
+    }
+
+    .rules-box ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 12.8px;
+      color: #1e3a5f;
+    }
+
+    .rules-box li { margin-bottom: 5px; }
+
+    .back-itinerary {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #113a4b 0%, #0d7a70 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(17, 58, 75, 0.22);
+    }
+
+    /* Bottom Dock */
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: min(480px, calc(100% - 20px));
+      background: rgba(17, 58, 75, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 9px 10px 10px;
+      box-shadow: 0 14px 36px rgba(10, 36, 48, 0.34);
+    }
+
+    body.scroll-mode .bottom-nav { display: none; }
+
+    .pill-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pill-tabs::-webkit-scrollbar { display: none; }
+
+    .pill-tab {
+      flex: 0 0 auto;
+      border: none;
+      background: rgba(255, 255, 255, 0.13);
+      color: rgba(255, 255, 255, 0.9);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-tab.active {
+      background: #f5b935;
+      color: #113a4b;
+      font-weight: 800;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+
+    .nav-status {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .nav-status .num-gold { color: #ffe483; }
+
+    /* Ask Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 34, 44, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .ask-modal {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+    }
+
+    .modal-head {
+      background: linear-gradient(135deg, #113a4b 0%, #0d7a70 100%);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 { margin: 0; font-size: 16px; font-weight: 900; }
+
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 20px; text-align: center; }
+
+    .giant-jp {
+      background: #fffbeb;
+      border: 2.5px solid #f5b935;
+      border-radius: 18px;
+      padding: 20px 14px;
+      margin-bottom: 14px;
+    }
+
+    .giant-jp .jp {
+      font-size: 27px;
+      font-weight: 900;
+      color: #113a4b;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .giant-jp .sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0d7a70;
+    }
+
+    .modal-note {
+      font-size: 13px;
+      color: #475569;
+      margin: 0 0 14px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      border: none;
+      background: #113a4b;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 118px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(17, 58, 75, 0.96);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1200;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 420px) {
+      .topbar { padding: 6px 8px 6px 12px; }
+      .brand { font-size: 12.5px; }
+      .top-btn { padding: 5px 8px; font-size: 11.3px; }
+      .slide { padding: 22px 14px 20px; }
+      .page-title { font-size: 22px; }
+    }
+
+    @page { size: A4 portrait; margin: 8mm; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body, body.scroll-mode { background: #fff !important; padding: 0 !important; }
+      .topbar, .bottom-nav, .modal-backdrop, .toast, .map-btn { display: none !important; }
+      .stage { max-width: 100% !important; }
+      .slide {
+        display: block !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: 1.5px solid #cde8e5 !important;
+        margin: 0 0 8mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand" onclick="goToSlide(1)">
+      <span class="brand-tag">WC</span>
+      <span>東京廁所速查</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="top-btn btn-ask" type="button" onclick="openAskModal()">🗣️ 問路卡</button>
+      <button class="top-btn btn-mode" id="modeBtn" type="button" onclick="toggleMode()">📜 捲動版</button>
+      <button class="top-btn btn-pdf" type="button" onclick="window.print()">🖨️ 存PDF</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- ==================== 1 / 7: COVER & TOP WARNINGS ==================== -->
+    <section class="slide active" id="slide-1" data-slide="1" data-label="重點總覽">
+      <div class="page-num">1 / 7</div>
+      <div class="page-header">
+        <div class="kicker">TOKYO RESTROOM GUIDE</div>
+        <h1 class="page-title">東京五日廁所位置攻略</h1>
+        <div class="gold-pill">2026/12/18–12/22・每站景點隨查隨上</div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-badge">⚠️ 全行程 4 大「無廁所地雷」必看</div>
+        <ul class="warn-list">
+          <li><span class="warn-num">1</span><span><strong>鎌倉高校前站（平交道）</strong>：車站公廁已<strong>永久關閉</strong>、無超商、周邊店家醫院皆不外借 → 務必先在<strong>長谷站／長谷寺</strong>上完！</span></li>
+          <li><span class="warn-num">2</span><span><strong>小網神社</strong>：境內<strong>沒有廁所</strong>且週六常大排長龍 → 務必先在<strong>水天宮前站內</strong>上完再出站！</span></li>
+          <li><span class="warn-num">3</span><span><strong>SHIBUYA SKY 47F 露天頂樓</strong>：戶外沒廁所 → 請先在 <strong>14F</strong> 或 <strong>46F 室內層</strong>解決（上去後也可下 46F 再上來）。</span></li>
+          <li><span class="warn-num">4</span><span><strong>六本木聖誕市集（大屋根廣場）</strong>：廣場無獨立公廁 → 直接進隔壁 <strong>West Walk 商場</strong>或 <strong>Hillside 1F</strong> 百貨級洗手間！</span></li>
+        </ul>
+      </div>
+
+      <div class="day-grid">
+        <button class="day-jump" type="button" onclick="goToSlide(2)">
+          <div class="day-tag"><strong>DAY 1</strong><span>12/18 五</span></div>
+          <div class="dj-body">
+            <div class="dj-title">成田 T2 → 錦糸町 UNIQLO → 新宿</div>
+            <div class="dj-sub">Arcakit 4F 同層・新宿百貨推 NEWoMan／伊勢丹</div>
+          </div>
+          <span class="dj-arr">›</span>
+        </button>
+
+        <button class="day-jump" type="button" onclick="goToSlide(3)">
+          <div class="day-tag"><strong>DAY 2</strong><span>12/19 六</span></div>
+          <div class="dj-body">
+            <div class="dj-title">小網神社 → 淺草 → 澀谷 → 六本木</div>
+            <div class="dj-sub">⚠️ 小網無廁所・淺草推文化觀光中心・六本木推 West Walk</div>
+          </div>
+          <span class="dj-arr">›</span>
+        </button>
+
+        <button class="day-jump" type="button" onclick="goToSlide(4)">
+          <div class="day-tag"><strong>DAY 3</strong><span>12/20 日</span></div>
+          <div class="dj-body">
+            <div class="dj-title">鎌倉 → 大佛 → 江之島 → 東京車站</div>
+            <div class="dj-sub">⚠️ 鎌倉高校前公廁關閉・東京站激推 KITTE 丸之內</div>
+          </div>
+          <span class="dj-arr">›</span>
+        </button>
+
+        <button class="day-jump" type="button" onclick="goToSlide(5)">
+          <div class="day-tag"><strong>DAY 4</strong><span>12/21 一</span></div>
+          <div class="dj-body">
+            <div class="dj-title">富士山一日遊 → 東京車站一番街</div>
+            <div class="dj-sub">新倉山腳停車場必上・大石公園進自然生活館</div>
+          </div>
+          <span class="dj-arr">›</span>
+        </button>
+
+        <button class="day-jump" type="button" onclick="goToSlide(6)">
+          <div class="day-tag"><strong>DAY 5</strong><span>12/22 二</span></div>
+          <div class="dj-body">
+            <div class="dj-title">錦糸町商圈 → 成田機場 T1</div>
+            <div class="dj-sub">三大商場・總武快速車廂內亦有廁所・成田 T1 密集</div>
+          </div>
+          <span class="dj-arr">›</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2 / 7: DAY 1 ==================== -->
+    <section class="slide" id="slide-2" data-slide="2" data-label="D1 12/18">
+      <div class="page-num">2 / 7</div>
+      <div class="page-header">
+        <div class="kicker">DAY 1 ・ 12/18 (五)</div>
+        <h2 class="page-title">成田 T2 → 錦糸町 → 新宿</h2>
+        <div class="gold-pill">長程搭車前先上・新宿找百貨最乾淨</div>
+      </div>
+
+      <div class="spot-stack">
+        <article class="spot-card info">
+          <div class="spot-head">
+            <h3 class="spot-name">✈️ 成田機場 T2 ＆ JR 空港第2ビル站</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+2" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-blue">車程 75 分前必上</span>
+            <span class="tag t-teal">列車內也有廁所</span>
+          </div>
+          <p class="spot-loc">入境審查前、行李轉盤旁、入境大廳各區、B1 JR 站剪票口內外皆有。</p>
+          <p class="spot-tip">💡 搭 JR 總武快速直達錦糸町約 75 分鐘，上車前先上最安心（列車 1、10 號車廂或綠色車廂附近也配有洗手間）。</p>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">🚃 JR 錦糸町站 ＆ Provence Hotel</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Provence+Hotel+4-22-5+Kotobashi+Sumida+Tokyo" target="_blank" rel="noopener">📍 飯店</a>
+          </div>
+          <div class="tags"><span class="tag t-teal">南口／北口連通道</span></div>
+          <p class="spot-loc">JR 錦糸町站付費區內設有大型洗手間；步行 4–5 分即回 Provence Hotel 飯店大廳／房間。</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">🛍️ Arcakit 錦糸町（4F UNIQLO）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Arcakit+Kinshicho+Tokyo" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-amber">⭐ 同層就有・超乾淨</span>
+            <span class="tag t-teal">免排隊</span>
+          </div>
+          <p class="spot-loc"><strong>4F 與 UNIQLO 同樓層</strong>即設有商場洗手間（1F～10F 多數樓層皆有）。</p>
+          <p class="spot-tip">💡 乾淨寬敞，買完退稅順便上完再搭車去新宿超方便！</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">🌃 新宿商圈（百貨／3D 三毛貓／歌舞伎町）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=NEWoMan+Shinjuku" target="_blank" rel="noopener">📍 百貨</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-amber">⭐ 推薦進百貨上</span>
+            <span class="tag t-red">思出橫丁巷內極少</span>
+          </div>
+          <p class="spot-loc"><strong>NEWoMan / Lumine / 高島屋 / 伊勢丹</strong> 各樓層、<strong>東急歌舞伎町 TOWER</strong> 2F 美食街與各樓層皆有優質洗手間。</p>
+          <p class="spot-tip">💡 JR 新宿站內廁所常大排長龍；逛 3D 三毛貓可去 Lumine Est，進<strong>思出橫丁</strong>（窄巷串燒老店）前請先在百貨或西口解決！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3 / 7: DAY 2 ==================== -->
+    <section class="slide" id="slide-3" data-slide="3" data-label="D2 12/19">
+      <div class="page-num">3 / 7</div>
+      <div class="page-header">
+        <div class="kicker">DAY 2 ・ 12/19 (六)</div>
+        <h2 class="page-title">小網神社 → 淺草 → 澀谷 → 六本木</h2>
+        <div class="gold-pill">今日 3 處地雷注意・都有超近百貨救援點</div>
+      </div>
+
+      <div class="spot-stack">
+        <article class="spot-card danger">
+          <div class="spot-head">
+            <h3 class="spot-name">⛩️ 小網神社（水天宮前站／人形町站）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Koami+Shrine+Tokyo" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-red">⚠️ 神社境內無廁所</span>
+            <span class="tag t-blue">先在車站上</span>
+          </div>
+          <p class="spot-loc">請先在<strong>半藏門線「水天宮前站」</strong>付費區上完再走 8 號出口！若現場急用，步行 2–3 分鐘的「<strong>小網町兒童遊園</strong>」旁有公廁，或走往都營淺草線「人形町站」站內。</p>
+          <p class="spot-tip">🚨 週六小網神社常大排長龍，千萬不要憋著出站去排隊！</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">🏮 淺草寺・雷門・仲見世通</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Asakusa+Culture+Tourist+Information+Center" target="_blank" rel="noopener">📍 觀光中心</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-amber">⭐ 激推觀光中心</span>
+            <span class="tag t-teal">♿ 無障礙乾淨</span>
+          </div>
+          <p class="spot-loc">1. <strong>淺草文化觀光中心（雷門正對面）1F 及各樓層</strong>（最乾淨舒服！）<br />2. <strong>淺草寺本堂後方深處</strong>（附多功能廁所）<br />3. <strong>寶藏門右側附近</strong></p>
+          <p class="spot-tip">💡 仲見世通小吃店幾乎不外借，逛完搭銀座線去澀谷（35 分鐘）前可先在觀光中心或銀座線淺草站上完！</p>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">🥩 敘敘苑 澀谷店（13:30 午餐）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Jojoen+Shibuya+26-2+Udagawacho+Tokyo" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags"><span class="tag t-teal">大樓 8F 店內</span></div>
+          <p class="spot-loc">サンルイビル 8F 餐廳樓層內設有乾淨洗手間，離場前先上完再走路去 SHIBUYA SKY。</p>
+        </article>
+
+        <article class="spot-card danger">
+          <div class="spot-head">
+            <h3 class="spot-name">🌇 SHIBUYA SKY（15:30 入場）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=SHIBUYA+SKY+Tokyo" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-red">⚠️ 47F 露天頂樓無廁所</span>
+            <span class="tag t-blue">14F ＆ 46F 室內有</span>
+          </div>
+          <p class="spot-loc"><strong>14F 入口售票層</strong>與 <strong>46F 室內展望迴廊 (SKY GALLERY)</strong> 皆有洗手間。</p>
+          <p class="spot-tip">🚨 47F 頂樓風大且冷特別容易想上廁所！寄物前後先去 46F 上一次；上頂樓後若急用，可搭電梯／走樓梯回 46F 上完再回頂樓。</p>
+        </article>
+
+        <article class="spot-card danger">
+          <div class="spot-head">
+            <h3 class="spot-name">🍷 六本木聖誕市集（大屋根廣場）＆櫸坂通</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Roppongi+Hills+West+Walk+Tokyo" target="_blank" rel="noopener">📍 West Walk</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-red">⚠️ 市集廣場無獨立公廁</span>
+            <span class="tag t-amber">⭐ 進隔壁商場最爽</span>
+          </div>
+          <p class="spot-loc">直接推門走進大屋根廣場旁的 <strong>West Walk（西步道商場）各樓層</strong> 或 <strong>Hillside 1F</strong>；搭地鐵回錦糸町前，六本木站改札內也有。</p>
+          <p class="spot-tip">💡 喝完熱紅酒進 West Walk 吹暖氣順便上百貨級豪華洗手間，完全不用在寒風中找公廁！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4 / 7: DAY 3 ==================== -->
+    <section class="slide" id="slide-4" data-slide="4" data-label="D3 12/20">
+      <div class="page-num">4 / 7</div>
+      <div class="page-header">
+        <div class="kicker">DAY 3 ・ 12/20 (日)</div>
+        <h2 class="page-title">鎌倉 → 大佛 → 江之島 → 東京站</h2>
+        <div class="gold-pill">長谷寺必上！鎌倉高校前無廁所</div>
+      </div>
+
+      <div class="spot-stack">
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">🍡 JR 鎌倉站 ＆ 小町通</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kamakura+Station+East+Exit" target="_blank" rel="noopener">📍 東口</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-teal">東口公廁</span>
+            <span class="tag t-amber">M's Ark 100円超乾淨</span>
+          </div>
+          <p class="spot-loc">1. <strong>JR 鎌倉站東口公廁</strong>（往小町通入口步行 1 分鐘，洋式＋無障礙）<br />2. <strong>M's Ark KAMAKURA 2F</strong>（八幡宮前交叉口附近，10:00–17:00，付費 100 円極乾淨）<br />3. 本覺寺境內（小町通南端）</p>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">⛩️ 鶴岡八幡宮</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Tsurugaoka+Hachimangu+Kamakura" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags"><span class="tag t-teal">境內共有 3 處</span></div>
+          <p class="spot-loc">① 鎌倉文華館（美術館）北側旁、② 舞殿旁休憩所／社務所周邊、③ 本宮後方（御谷休憩所／停車場入口）。</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">🗿 江之電長谷站・鎌倉大佛・長谷寺</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Hasedera+Temple+Kamakura" target="_blank" rel="noopener">📍 長谷寺</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-amber">⭐ 前往平交道前必上！</span>
+            <span class="tag t-teal">♿ 停車場公廁大間</span>
+          </div>
+          <p class="spot-loc"><strong>鎌倉大佛（高德院）</strong>售票口入內境內有；<strong>長谷寺</strong>山門外停車場有大型公廁（含尿布台）、寺內妙智池旁也有；<strong>江之電長谷站</strong>站內也有。</p>
+          <p class="spot-tip">⭐ 下一站「鎌倉高校前」完全沒廁所，離開長谷前全家人一定要先上一次！</p>
+        </article>
+
+        <article class="spot-card danger">
+          <div class="spot-head">
+            <h3 class="spot-name">🏀 鎌倉高校前站（灌籃高手平交道）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Shichirigahama+Station" target="_blank" rel="noopener">📍 救援站七里濱</a>
+          </div>
+          <div class="tags"><span class="tag t-red">❌ 車站公廁已永久關閉</span></div>
+          <p class="spot-loc">無人車站、周邊無公廁亦無便利商店，鄰近鈴木病院與店家皆貼告示<strong>禁止外借廁所</strong>。</p>
+          <p class="spot-tip">🚨 若真的突發急用，請立刻搭江之電 1 站至「<strong>七里濱站</strong>」或「<strong>腰越站</strong>」解決！</p>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">🌊 江之島</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Enoshima+Benten+Bridge" target="_blank" rel="noopener">📍 弁天橋</a>
+          </div>
+          <div class="tags"><span class="tag t-blue">過橋前先上</span></div>
+          <p class="spot-loc">江之電江之島站、片瀨江之島站前、<strong>弁天橋前／東濱公廁</strong>；登島後參道旁、江島神社周邊與山頂植物園／岩屋旁皆有「化粧室」。</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">🎄 東京車站丸之內點燈 ＆ KITTE</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=KITTE+Marunouchi+Tokyo" target="_blank" rel="noopener">📍 KITTE</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-amber">⭐ 東京站最推廁所</span>
+            <span class="tag t-teal">少排隊極新</span>
+          </div>
+          <p class="spot-loc"><strong>KITTE 丸之內（丸之內南口正對面）B1～6F 各樓層</strong>（特別推薦 2–4F、6F，5F 有哺乳室）；丸大樓／新丸大樓各樓層亦有。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5 / 7: DAY 4 ==================== -->
+    <section class="slide" id="slide-5" data-slide="5" data-label="D4 12/21">
+      <div class="page-num">5 / 7</div>
+      <div class="page-header">
+        <div class="kicker">DAY 4 ・ 12/21 (一)</div>
+        <h2 class="page-title">富士山一日遊 → 東京車站</h2>
+        <div class="gold-pill">山區天冷易頻尿・看到停車場公廁先上！</div>
+      </div>
+
+      <div class="spot-stack">
+        <article class="spot-card info">
+          <div class="spot-head">
+            <h3 class="spot-name">🚌 JR 東京車站（一日遊出發前）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Station" target="_blank" rel="noopener">📍 東京站</a>
+          </div>
+          <div class="tags"><span class="tag t-blue">長途搭車前必上</span></div>
+          <p class="spot-loc">JR 站內付費區、八重洲地下街、丸之內地下通道皆有洗手間。</p>
+          <p class="spot-tip">💡 巴士開往河口湖單程約 1.5–2 小時且假日偶有塞車，集合上車前務必先解決！</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">⛩️ 新倉山淺間公園（忠靈塔）</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Arakurayama+Sengen+Park" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-amber">⭐ 爬 398 階前先上</span>
+            <span class="tag t-teal">山下＋山頂各 1 處</span>
+          </div>
+          <p class="spot-loc">1. <strong>山腳停車場／鳥居登山口旁</strong>公廁（空間較大、最推先上！）<br />2. <strong>山頂忠靈塔展望台旁遊步道</strong>公廁</p>
+          <p class="spot-tip">💡 山頂公廁遊客多常排長隊，下車在山腳停車場先上完再開始爬階梯最從容。</p>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">🗻 河口湖 大石公園</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kawaguchiko+Natural+Living+Center" target="_blank" rel="noopener">📍 自然生活館</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-teal">♿ 無障礙／尿布台</span>
+            <span class="tag t-amber">留意館舍閉館時間</span>
+          </div>
+          <p class="spot-loc">就在公園旁的「<strong>河口湖自然生活館</strong>」室內（戶外草地步道無獨立廁所）。</p>
+          <p class="spot-tip">💡 自然生活館約營業至 17:15–17:45（冬季較早關），抵達拍照前後順道進館內使用兼買伴手禮！</p>
+        </article>
+
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">💧 忍野八海</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Oshino+Hakkai" target="_blank" rel="noopener">📍 地圖</a>
+          </div>
+          <div class="tags"><span class="tag t-teal">停車場＆湧池周邊多處</span></div>
+          <p class="spot-loc">大型巴士停車場旁、<strong>中池／湧池觀光區</strong>周邊、以及出口池附近皆設有公眾廁所。</p>
+          <p class="spot-tip">💡 商店街中心人多易排隊，下車時在停車場公廁或上車前先去比較省時。</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">🍜 東京車站一番街 ＆ 拉麵街</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=First+Avenue+Tokyo+Station" target="_blank" rel="noopener">📍 一番街</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-blue">B1 A／J 樓梯下</span>
+            <span class="tag t-amber">人多可去 KITTE</span>
+          </div>
+          <p class="spot-loc">八重洲地下中央口外一番街 B1 各區轉角（如 <strong>A 樓梯下、J 樓梯下</strong>），抬頭找黃／藍色「化粧室」指標即達。</p>
+          <p class="spot-tip">💡 晚餐尖峰若拉麵街旁排隊太長，可往旁邊 <strong>Gransta</strong> 或過馬路去丸之內側 <strong>KITTE</strong>（超新超空！）。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 6 / 7: DAY 5 ==================== -->
+    <section class="slide" id="slide-6" data-slide="6" data-label="D5 12/22">
+      <div class="page-num">6 / 7</div>
+      <div class="page-header">
+        <div class="kicker">DAY 5 ・ 12/22 (二)</div>
+        <h2 class="page-title">錦糸町採買 → 成田機場 T1</h2>
+        <div class="gold-pill">商場＋車站＋機場全線超安心</div>
+      </div>
+
+      <div class="spot-stack">
+        <article class="spot-card">
+          <div class="spot-head">
+            <h3 class="spot-name">🛒 錦糸町三大商場＆飯店</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kinshicho+PARCO+Tokyo" target="_blank" rel="noopener">📍 商圈</a>
+          </div>
+          <div class="tags"><span class="tag t-teal">三大商場皆齊全</span></div>
+          <p class="spot-loc"><strong>PARCO</strong>（B1 24H 西友超市旁＆各樓層）、<strong>Termina</strong>（JR 南口直結各樓層）、<strong>Arcakit</strong>（各樓層）皆有乾淨洗手間。</p>
+          <p class="spot-tip">💡 10:00 回 Provence Hotel 領行李退房時，也可直接在飯店大廳先上一次再去車站。</p>
+        </article>
+
+        <article class="spot-card info">
+          <div class="spot-head">
+            <h3 class="spot-name">🚃 JR 錦糸町站 → 成田機場 T1</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Kinshicho+Station+Tokyo" target="_blank" rel="noopener">📍 車站</a>
+          </div>
+          <div class="tags">
+            <span class="tag t-blue">直達車程 75 分</span>
+            <span class="tag t-teal">列車內有洗手間</span>
+          </div>
+          <p class="spot-loc">JR 錦糸町站付費區內有大型洗手間；JR 總武線快速列車上亦配有洗手間。</p>
+          <p class="spot-tip">💡 拉大行李箱在車上走動不便，建議在錦糸町站先上完再安心坐到底站「成田空港 (T1)」！</p>
+        </article>
+
+        <article class="spot-card star">
+          <div class="spot-head">
+            <h3 class="spot-name">✈️ 成田機場 第一航廈 (T1・長榮 BR197)</h3>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+1" target="_blank" rel="noopener">📍 成田T1</a>
+          </div>
+          <div class="tags"><span class="tag t-amber">⭐ 密集極乾淨</span></div>
+          <p class="spot-loc">B1 JR「成田空港」站內、4F 出境報到大廳、過安檢後免稅店區與各登機門旁均非常密集。</p>
+          <p class="spot-tip">💡 建議在登機前 20 分鐘於候機室旁先上一次，避免剛登機機艙內排長隊！</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 7 / 7: PHRASES & TIPS ==================== -->
+    <section class="slide" id="slide-7" data-slide="7" data-label="日語小抄">
+      <div class="page-num">7 / 7</div>
+      <div class="page-header">
+        <div class="kicker">JAPANESE PHRASE &amp; TIPS</div>
+        <h2 class="page-title">找廁所日語小抄＆原則</h2>
+        <div class="gold-pill">急用時直接把螢幕指給店員看！</div>
+      </div>
+
+      <div class="jp-big-card">
+        <div class="jp-big-label">🗣️ 直接開口問或指給對方看</div>
+        <div class="jp-big-text">すみません、<br />トイレはどこですか？</div>
+        <div class="jp-romaji">Su-mi-ma-sen, to-i-re wa do-ko de-su ka?</div>
+        <div class="jp-meaning">（不好意思，請問洗手間在哪裡？）</div>
+      </div>
+
+      <div class="sign-grid">
+        <div class="sign-box">
+          <div class="sign-jp">化粧室</div>
+          <div class="sign-zh">最常見！百貨／車站指標</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-jp">お手洗い</div>
+          <div class="sign-zh">餐廳／寺廟常見標示</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-jp">トイレ / WC</div>
+          <div class="sign-zh">公園／車站直白標示</div>
+        </div>
+        <div class="sign-box">
+          <div class="sign-jp">多機能トイレ</div>
+          <div class="sign-zh">無障礙／親子尿布台</div>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <h3>❄️ 12 月東京找廁所 3 大黃金原則</h3>
+        <ul>
+          <li><strong>首選「百貨、商場、觀光中心」</strong>：免治溫座、乾淨寬敞又不用吹冷風（如 KITTE、West Walk、淺草文化觀光中心、Arcakit）。</li>
+          <li><strong>老街與小神社前先上車前解決</strong>：仲見世通、小町通、思出橫丁與小網神社大多不外借或沒有廁所。</li>
+          <li><strong>進車站刷卡前後順便上</strong>：東京 JR 與 Metro 幾乎每站付費區內皆有廁所，長程移動（成田／鎌倉／富士山）上車前一定先去！</li>
+        </ul>
+      </div>
+
+      <a class="back-itinerary" href="https://ciaoo-ai.github.io/my-tool/">📅 回到「東京 5天4夜完整行程」主網頁 →</a>
+    </section>
+
+  </main>
+
+  <!-- Fixed Dark Teal Bottom Dock -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="廁所手冊翻頁導覽">
+    <div class="pill-tabs" id="pillTabs">
+      <button class="pill-tab active" data-slide="1" onclick="goToSlide(1)">⚠️ 地雷總覽</button>
+      <button class="pill-tab" data-slide="2" onclick="goToSlide(2)">D1 12/18</button>
+      <button class="pill-tab" data-slide="3" onclick="goToSlide(3)">D2 12/19</button>
+      <button class="pill-tab" data-slide="4" onclick="goToSlide(4)">D3 12/20</button>
+      <button class="pill-tab" data-slide="5" onclick="goToSlide(5)">D4 12/21</button>
+      <button class="pill-tab" data-slide="6" onclick="goToSlide(6)">D5 12/22</button>
+      <button class="pill-tab" data-slide="7" onclick="goToSlide(7)">🗣️ 日語小抄</button>
+    </div>
+    <div class="nav-controls">
+      <button class="nav-btn" id="prevBtn" type="button" onclick="stepSlide(-1)" disabled>◀ 上一頁</button>
+      <div class="nav-status" id="navStatus"><span class="num-gold">1 / 7</span> ・ 重點總覽</div>
+      <button class="nav-btn" id="nextBtn" type="button" onclick="stepSlide(1)">下一頁 ▶</button>
+    </div>
+  </nav>
+
+  <!-- Quick Ask Modal -->
+  <div class="modal-backdrop" id="askModal" onclick="if(event.target.id==='askModal') closeAskModal()">
+    <div class="ask-modal" role="dialog" aria-modal="true" aria-labelledby="askModalTitle">
+      <div class="modal-head">
+        <h2 id="askModalTitle">🗣️ 緊急找廁所・日語問路卡</h2>
+        <button class="modal-close" type="button" onclick="closeAskModal()" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="giant-jp">
+          <div class="jp">すみません、<br />トイレはどこですか？</div>
+          <div class="sub">Su-mi-ma-sen, to-i-re wa do-ko de-su ka?</div>
+        </div>
+        <p class="modal-note">直接將手機螢幕出示給店員或車站人員看，就能迅速獲得指引！</p>
+        <button class="copy-btn" type="button" onclick="copyPhrase()">📋 複製日文句子</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const TOTAL_SLIDES = 7;
+    let currentSlide = 1;
+    let isScrollMode = false;
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const pillTabs = Array.from(document.querySelectorAll('.pill-tab'));
+    const modeBtn = document.getElementById('modeBtn');
+    const navStatus = document.getElementById('navStatus');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateNavUI(num) {
+      currentSlide = num;
+      const label = slides[num - 1] ? slides[num - 1].dataset.label : '';
+      navStatus.innerHTML = `<span class="num-gold">${num} / ${TOTAL_SLIDES}</span> ・ ${label}`;
+      prevBtn.disabled = num <= 1;
+      nextBtn.disabled = num >= TOTAL_SLIDES;
+      pillTabs.forEach(tab => {
+        const active = Number(tab.dataset.slide) === num;
+        tab.classList.toggle('active', active);
+        if (active) tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+    }
+
+    function goToSlide(num) {
+      const target = Math.max(1, Math.min(TOTAL_SLIDES, num));
+      if (isScrollMode) {
+        updateNavUI(target);
+        const el = document.getElementById(`slide-${target}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      slides.forEach(s => s.classList.toggle('active', Number(s.dataset.slide) === target));
+      updateNavUI(target);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepSlide(delta) { goToSlide(currentSlide + delta); }
+
+    function toggleMode() {
+      isScrollMode = !isScrollMode;
+      document.body.classList.toggle('scroll-mode', isScrollMode);
+      modeBtn.classList.toggle('is-scroll', isScrollMode);
+      modeBtn.textContent = isScrollMode ? '📖 翻頁版' : '📜 捲動版';
+      if (isScrollMode) {
+        const el = document.getElementById(`slide-${currentSlide}`);
+        if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+        showToast('已切換至捲動總覽版');
+      } else {
+        goToSlide(currentSlide);
+        showToast('已切換至翻頁速查版');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAskModal(); return; }
+      if (isScrollMode) return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+    });
+
+    let touchStartX = 0, touchStartY = 0;
+    document.getElementById('stage').addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    document.getElementById('stage').addEventListener('touchend', (e) => {
+      if (isScrollMode) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentSlide < TOTAL_SLIDES) stepSlide(1);
+        if (dx > 0 && currentSlide > 1) stepSlide(-1);
+      }
+    }, { passive: true });
+
+    function openAskModal() {
+      document.getElementById('askModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAskModal() {
+      document.getElementById('askModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function copyPhrase() {
+      const text = 'すみません、トイレはどこですか？';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製日文問路句')).catch(() => showToast('請直接出示螢幕給店員看'));
+      } else {
+        showToast('請直接出示螢幕給店員看');
+      }
+    }
+
+    updateNavUI(1);
+  </script>
+</body>
+</html>
