@@ -1236,6 +1236,120 @@
         break-after: auto !important;
       }
     }
+
+    /* Weather Slide */
+    .wx-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #cfe2f5;
+      border-radius: 14px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      font-size: 11.8px;
+      color: #36506e;
+      font-weight: 700;
+    }
+    .wx-status { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .wx-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; flex-shrink: 0; }
+    .wx-dot.loading { background: #f59e0b; }
+    .wx-dot.offline { background: #64748b; }
+    .wx-refresh {
+      border: 1px solid #b9d4ee;
+      background: #eef6ff;
+      color: #1b4d85;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .wx-refresh:active { transform: scale(0.95); }
+    .wx-stack { display: flex; flex-direction: column; gap: 9px; }
+    .wx-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(27, 45, 79, 0.09);
+      border-left: 4px solid #3b82f6;
+      border-radius: 15px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 12px rgba(24, 52, 86, 0.05);
+    }
+    .wx-card.is-rain { border-left-color: #e11d48; background: #fff9fa; }
+    .wx-card.is-cold { border-left-color: #0284c7; background: #f4faff; }
+    .wx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .wx-day { font-size: 13.5px; font-weight: 900; color: #1b2d4f; line-height: 1.25; }
+    .wx-loc { font-size: 11px; color: #526782; font-weight: 700; margin-top: 1px; }
+    .wx-cond {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f1f6fc;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1b2d4f;
+      white-space: nowrap;
+    }
+    .wx-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .wx-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 11.4px;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+    .wx-pill small { display: block; font-size: 9.8px; color: #64748b; font-weight: 700; }
+    .wx-pill.hot-rain { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .wx-pill.icy { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
+    .wx-tip {
+      margin: 0;
+      font-size: 11.8px;
+      color: #475569;
+      background: rgba(241, 245, 249, 0.72);
+      border-radius: 9px;
+      padding: 6px 9px;
+      line-height: 1.45;
+    }
+    .wx-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 11px;
+    }
+    .wx-ext {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1px solid #c9dff5;
+      color: #1b4d85;
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 11px;
+    }
+    .wx-ext:hover { background: #eef6ff; }
   </style>
 </head>
 <body>
@@ -1268,7 +1382,7 @@
         <circle cx="15" cy="15" r="7" fill="#fffdf8" />
         <circle cx="15" cy="15" r="3" fill="#e25d72" />
       </svg>
-      <div class="page-num">1 / 12</div>
+      <div class="page-num">1 / 13</div>
 
       <div class="page-header">
         <div class="kicker">TOKYO WINTER TRIP 2026</div>
@@ -1400,9 +1514,9 @@
       </div>
     </section>
 
-    <!-- ==================== 2 / 10: 5-DAY OVERVIEW ==================== -->
+    <!-- ==================== 2 / 13: 5-DAY OVERVIEW ==================== -->
     <section class="slide" id="slide-2" data-slide="2" data-label="行程總覽">
-      <div class="page-num">2 / 12</div>
+      <div class="page-num">2 / 13</div>
       <div class="page-header">
         <div class="kicker">5-DAY OVERVIEW</div>
         <h2 class="page-title">五日行程總覽</h2>
@@ -1410,7 +1524,7 @@
       </div>
 
       <div class="overview-list">
-        <button class="overview-item" type="button" onclick="goToSlide(3)">
+        <button class="overview-item" type="button" onclick="goToSlide(4)">
           <div class="day-pill"><strong>DAY 1</strong><span>12/18 五</span></div>
           <div class="ov-body">
             <div class="ov-title">成田入境 × 錦糸町 UNIQLO × 新宿</div>
@@ -1419,7 +1533,7 @@
           <span class="ov-arrow">›</span>
         </button>
 
-        <button class="overview-item" type="button" onclick="goToSlide(4)">
+        <button class="overview-item" type="button" onclick="goToSlide(5)">
           <div class="day-pill"><strong>DAY 2</strong><span>12/19 六</span></div>
           <div class="ov-body">
             <div class="ov-title">鎌倉江之島 × 東京車站丸之內點燈</div>
@@ -1428,7 +1542,7 @@
           <span class="ov-arrow">›</span>
         </button>
 
-        <button class="overview-item" type="button" onclick="goToSlide(5)">
+        <button class="overview-item" type="button" onclick="goToSlide(6)">
           <div class="day-pill"><strong>DAY 3</strong><span>12/20 日</span></div>
           <div class="ov-body">
             <div class="ov-title">小網神社 × 淺草＆OS DRUG × 澀谷 × 六本木</div>
@@ -1437,7 +1551,7 @@
           <span class="ov-arrow">›</span>
         </button>
 
-        <button class="overview-item" type="button" onclick="goToSlide(6)">
+        <button class="overview-item" type="button" onclick="goToSlide(7)">
           <div class="day-pill"><strong>DAY 4</strong><span>12/21 一</span></div>
           <div class="ov-body">
             <div class="ov-title">富士山六景一日遊 × 東京車站一番街</div>
@@ -1446,7 +1560,7 @@
           <span class="ov-arrow">›</span>
         </button>
 
-        <button class="overview-item" type="button" onclick="goToSlide(7)">
+        <button class="overview-item" type="button" onclick="goToSlide(8)">
           <div class="day-pill"><strong>DAY 5</strong><span>12/22 二</span></div>
           <div class="ov-body">
             <div class="ov-title">09:00 退房出發 × 成田 T1 返台</div>
@@ -1456,10 +1570,14 @@
         </button>
       </div>
 
-      <div class="dashed-tip">
-        <span>❄️</span>
-        <span><strong>12月冬遊提醒：</strong>東京氣溫約 4–12°C，富士山河口湖約 -2～8°C，建議洋蔥式穿搭！另外<strong>去程成田 T2、回程成田 T1</strong>，航廈不同搭車下車點也不一樣喔！</span>
-      </div>
+      <button class="overview-item" type="button" onclick="goToSlide(3)" style="margin-top:10px; border-color:#9bc5ec; background:linear-gradient(135deg,#eef7ff 0%,#fffdf5 100%);">
+        <div class="day-pill" style="background:#0284c7;"><strong>🌤️</strong><span>自動更新</span></div>
+        <div class="ov-body">
+          <div class="ov-title">查看五日即時天氣預報（溫度・降雨機率）</div>
+          <div class="ov-sub">每次開啟自動同步東京・鎌倉・富士山河口湖最新氣象！</div>
+        </div>
+        <span class="ov-arrow">›</span>
+      </button>
 
       <div class="dashed-tip" style="margin-top:10px; border-color:#93d4a6; background:#eef8f0; color:#155e33;">
         <span>✅</span>
@@ -1467,9 +1585,41 @@
       </div>
     </section>
 
-    <!-- ==================== 3 / 10: DAY 1 ==================== -->
-    <section class="slide" id="slide-3" data-slide="3" data-label="D1 新宿">
-      <div class="page-num">3 / 12</div>
+    <!-- ==================== 3 / 13: LIVE 5-DAY WEATHER ==================== -->
+    <section class="slide" id="slide-3" data-slide="3" data-label="五日天氣">
+      <div class="page-num">3 / 13</div>
+      <div class="page-header">
+        <div class="kicker">LIVE 5-DAY WEATHER</div>
+        <h2 class="page-title">五日即時天氣與穿搭預報</h2>
+        <div class="gold-pill">東京・鎌倉・富士山河口湖・每日自動同步</div>
+      </div>
+
+      <div class="wx-bar">
+        <div class="wx-status">
+          <span class="wx-dot loading" id="wxDot"></span>
+          <span id="wxStatusText">正在同步最新氣象預報…</span>
+        </div>
+        <button class="wx-refresh" type="button" onclick="fetchLiveWeather(true)">🔄 重新整理</button>
+      </div>
+
+      <div class="wx-stack" id="wxStack">
+        <!-- Populated dynamically with live Open-Meteo data + offline fallback -->
+      </div>
+
+      <div class="wx-links">
+        <a class="wx-ext" href="https://tenki.jp/forecast/3/16/4410/13107/" target="_blank" rel="noopener">🇯🇵 tenki.jp 墨田區／東京</a>
+        <a class="wx-ext" href="https://tenki.jp/forecast/3/22/4920/19430/" target="_blank" rel="noopener">🗻 tenki.jp 富士河口湖</a>
+      </div>
+
+      <div class="dashed-tip" style="margin-top:10px;">
+        <span>ℹ️</span>
+        <span><strong>自動更新說明：</strong>本頁透過 Open-Meteo 氣象資料源<strong>每次開啟自動抓最新預報</strong>（離線時自動顯示最新快取）；出發前 3–5 天預報最精準，行前再點右上「🔄 重新整理」打包衣服最準確！</span>
+      </div>
+    </section>
+
+    <!-- ==================== 4 / 13: DAY 1 ==================== -->
+    <section class="slide" id="slide-4" data-slide="4" data-label="D1 新宿">
+      <div class="page-num">4 / 13</div>
       <div class="page-header">
         <div class="kicker">DAY 1 ・ 12/18 (五)</div>
         <h2 class="page-title">成田入境 × 錦糸町 UNIQLO × 新宿</h2>
@@ -1597,9 +1747,9 @@
       </div>
     </section>
 
-    <!-- ==================== 4 / 12: DAY 2 (12/19) ==================== -->
-    <section class="slide" id="slide-4" data-slide="4" data-label="D2 鎌倉江之島">
-      <div class="page-num">4 / 12</div>
+    <!-- ==================== 5 / 13: DAY 2 (12/19) ==================== -->
+    <section class="slide" id="slide-5" data-slide="5" data-label="D2 鎌倉江之島">
+      <div class="page-num">5 / 13</div>
       <div class="page-header">
         <div class="kicker">DAY 2 ・ 12/19 (六)</div>
         <h2 class="page-title">鎌倉江之島 × 東京車站點燈</h2>
@@ -1720,9 +1870,9 @@
       </div>
     </section>
 
-    <!-- ==================== 5 / 12: DAY 3 (12/20) ==================== -->
-    <section class="slide" id="slide-5" data-slide="5" data-label="D3 淺草澀谷">
-      <div class="page-num">5 / 12</div>
+    <!-- ==================== 6 / 13: DAY 3 (12/20) ==================== -->
+    <section class="slide" id="slide-6" data-slide="6" data-label="D3 淺草澀谷">
+      <div class="page-num">6 / 13</div>
       <div class="page-header">
         <div class="kicker">DAY 3 ・ 12/20 (日)</div>
         <h2 class="page-title">小網神社 × 淺草 × 澀谷 × 六本木</h2>
@@ -1922,9 +2072,9 @@
       </div>
     </section>
 
-    <!-- ==================== 6 / 10: DAY 4 ==================== -->
-    <section class="slide" id="slide-6" data-slide="6" data-label="D4 富士山">
-      <div class="page-num">6 / 12</div>
+    <!-- ==================== 7 / 13: DAY 4 ==================== -->
+    <section class="slide" id="slide-7" data-slide="7" data-label="D4 富士山">
+      <div class="page-num">7 / 13</div>
       <div class="page-header">
         <div class="kicker">DAY 4 ・ 12/21 (一)</div>
         <h2 class="page-title">富士山一日遊 × 東京車站＆點燈</h2>
@@ -2013,9 +2163,9 @@
       </div>
     </section>
 
-    <!-- ==================== 7 / 10: DAY 5 ==================== -->
-    <section class="slide" id="slide-7" data-slide="7" data-label="D5 返台">
-      <div class="page-num">7 / 12</div>
+    <!-- ==================== 8 / 13: DAY 5 ==================== -->
+    <section class="slide" id="slide-8" data-slide="8" data-label="D5 返台">
+      <div class="page-num">8 / 13</div>
       <div class="page-header">
         <div class="kicker">DAY 5 ・ 12/22 (二)</div>
         <h2 class="page-title">09:00 退房出發 × 成田 T1 返台</h2>
@@ -2104,9 +2254,9 @@
       </div>
     </section>
 
-    <!-- ==================== 8 / 12: SOUVENIRS & DONKI ==================== -->
-    <section class="slide" id="slide-8" data-slide="8" data-label="伴手禮/唐吉軻德">
-      <div class="page-num">8 / 12</div>
+    <!-- ==================== 9 / 13: SOUVENIRS & DONKI ==================== -->
+    <section class="slide" id="slide-9" data-slide="9" data-label="伴手禮/唐吉軻德">
+      <div class="page-num">9 / 13</div>
       <div class="page-header">
         <div class="kicker">SOUVENIRS &amp; DON QUIJOTE</div>
         <h2 class="page-title">必買伴手禮 × 唐吉軻德</h2>
@@ -2219,9 +2369,9 @@
       </div>
     </section>
 
-    <!-- ==================== 9 / 12: MUST-EAT FOOD ==================== -->
-    <section class="slide" id="slide-9" data-slide="9" data-label="必吃美食">
-      <div class="page-num">9 / 12</div>
+    <!-- ==================== 10 / 13: MUST-EAT FOOD ==================== -->
+    <section class="slide" id="slide-10" data-slide="10" data-label="必吃美食">
+      <div class="page-num">10 / 13</div>
       <div class="page-header">
         <div class="kicker">TOKYO MUST-EAT GUIDE</div>
         <h2 class="page-title">各景點必吃美食口袋名單</h2>
@@ -2308,9 +2458,9 @@
       </div>
     </section>
 
-    <!-- ==================== 10 / 12: BOOKINGS ==================== -->
-    <section class="slide" id="slide-10" data-slide="10" data-label="預約確認">
-      <div class="page-num">10 / 12</div>
+    <!-- ==================== 11 / 13: BOOKINGS ==================== -->
+    <section class="slide" id="slide-11" data-slide="11" data-label="預約確認">
+      <div class="page-num">11 / 13</div>
       <div class="page-header">
         <div class="kicker">BOOKINGS &amp; TICKETS</div>
         <h2 class="page-title">預約與票券確認</h2>
@@ -2383,9 +2533,9 @@
       </div>
     </section>
 
-    <!-- ==================== 11 / 12: CHECKLIST ==================== -->
-    <section class="slide" id="slide-11" data-slide="11" data-label="必備清單">
-      <div class="page-num">11 / 12</div>
+    <!-- ==================== 12 / 13: CHECKLIST ==================== -->
+    <section class="slide" id="slide-12" data-slide="12" data-label="必備清單">
+      <div class="page-num">12 / 13</div>
       <div class="page-header">
         <div class="kicker">PRE-TRIP CHECKLIST</div>
         <h2 class="page-title">出發前必備清單</h2>
@@ -2460,9 +2610,9 @@
       </div>
     </section>
 
-    <!-- ==================== 12 / 12: TIPS ==================== -->
-    <section class="slide" id="slide-12" data-slide="12" data-label="交通提醒">
-      <div class="page-num">12 / 12</div>
+    <!-- ==================== 13 / 13: TIPS ==================== -->
+    <section class="slide" id="slide-13" data-slide="13" data-label="交通提醒">
+      <div class="page-num">13 / 13</div>
       <div class="page-header">
         <div class="kicker">TOKYO SMART TIPS</div>
         <h2 class="page-title">交通與冬遊貼心提醒</h2>
@@ -2514,20 +2664,21 @@
     <div class="pill-tabs" id="pillTabs">
       <button class="pill-tab active" data-slide="1" onclick="goToSlide(1)">封面</button>
       <button class="pill-tab" data-slide="2" onclick="goToSlide(2)">總覽</button>
-      <button class="pill-tab" data-slide="3" onclick="goToSlide(3)">D1 12/18</button>
-      <button class="pill-tab" data-slide="4" onclick="goToSlide(4)">D2 12/19</button>
-      <button class="pill-tab" data-slide="5" onclick="goToSlide(5)">D3 12/20</button>
-      <button class="pill-tab" data-slide="6" onclick="goToSlide(6)">D4 12/21</button>
-      <button class="pill-tab" data-slide="7" onclick="goToSlide(7)">D5 12/22</button>
-      <button class="pill-tab" data-slide="8" onclick="goToSlide(8)">🎁 伴手禮</button>
-      <button class="pill-tab" data-slide="9" onclick="goToSlide(9)">🍜 必吃美食</button>
-      <button class="pill-tab" data-slide="10" onclick="goToSlide(10)">預約</button>
-      <button class="pill-tab" data-slide="11" onclick="goToSlide(11)">必備清單</button>
-      <button class="pill-tab" data-slide="12" onclick="goToSlide(12)">注意事項</button>
+      <button class="pill-tab" data-slide="3" onclick="goToSlide(3)">🌤️ 天氣</button>
+      <button class="pill-tab" data-slide="4" onclick="goToSlide(4)">D1 12/18</button>
+      <button class="pill-tab" data-slide="5" onclick="goToSlide(5)">D2 12/19</button>
+      <button class="pill-tab" data-slide="6" onclick="goToSlide(6)">D3 12/20</button>
+      <button class="pill-tab" data-slide="7" onclick="goToSlide(7)">D4 12/21</button>
+      <button class="pill-tab" data-slide="8" onclick="goToSlide(8)">D5 12/22</button>
+      <button class="pill-tab" data-slide="9" onclick="goToSlide(9)">🎁 伴手禮</button>
+      <button class="pill-tab" data-slide="10" onclick="goToSlide(10)">🍜 必吃美食</button>
+      <button class="pill-tab" data-slide="11" onclick="goToSlide(11)">預約</button>
+      <button class="pill-tab" data-slide="12" onclick="goToSlide(12)">必備清單</button>
+      <button class="pill-tab" data-slide="13" onclick="goToSlide(13)">注意事項</button>
     </div>
     <div class="nav-controls">
       <button class="nav-btn" id="prevBtn" type="button" onclick="stepSlide(-1)" disabled>◀ 上一頁</button>
-      <div class="nav-status" id="navStatus"><span class="num-gold">1 / 12</span> ・ 封面</div>
+      <div class="nav-status" id="navStatus"><span class="num-gold">1 / 13</span> ・ 封面</div>
       <button class="nav-btn" id="nextBtn" type="button" onclick="stepSlide(1)">下一頁 ▶</button>
     </div>
   </nav>
@@ -2574,7 +2725,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const TOTAL_SLIDES = 12;
+    const TOTAL_SLIDES = 13;
     const STORAGE_KEY = 'tokyo_winter_5d4n_checks_v1';
     const HOTEL_KEY = 'tokyo_winter_5d4n_hotel_v1';
 
@@ -2811,8 +2962,144 @@
       document.body.removeChild(ta);
     }
 
+    // Live 5-Day Weather Forecast (Open-Meteo Auto-Sync + Offline Fallback)
+    const WX_CACHE_KEY = 'tokyo_winter_5d4n_wx_v1';
+    const WX_API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=35.6961,35.3192,35.5171&longitude=139.8144,139.5467,138.7518&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=2026-12-18&end_date=2026-12-22';
+
+    const WX_DAYS_META = [
+      { day: 'DAY 1', date: '12/18 (五)', loc: '東京市區（錦糸町・新宿）', locIdx: 0, dayIdx: 0 },
+      { day: 'DAY 2', date: '12/19 (六)', loc: '鎌倉・江之島（海邊）', locIdx: 1, dayIdx: 1 },
+      { day: 'DAY 3', date: '12/20 (日)', loc: '東京（淺草・澀谷・六本木）', locIdx: 0, dayIdx: 2 },
+      { day: 'DAY 4', date: '12/21 (一)', loc: '富士山・河口湖（海拔 831m）', locIdx: 2, dayIdx: 3, tokyoIdx: 0 },
+      { day: 'DAY 5', date: '12/22 (二)', loc: '錦糸町 → 成田機場 T1', locIdx: 0, dayIdx: 4 }
+    ];
+
+    const FALLBACK_WX = {
+      updatedAt: '2026/12/08 13:12（內建基準）',
+      locations: [
+        { daily: { weather_code: [55, 51, 73, 73, 63], temperature_2m_max: [16.9, 16.0, 13.2, 8.6, 8.1], temperature_2m_min: [5.7, 11.2, 1.3, 1.3, 3.5], precipitation_probability_max: [48, 27, 35, 24, 16], wind_speed_10m_max: [12.4, 7.1, 15.6, 16.2, 24.4] } },
+        { daily: { weather_code: [80, 53, 71, 71, 63], temperature_2m_max: [18.5, 15.7, 13.8, 8.8, 8.3], temperature_2m_min: [6.8, 11.5, 1.6, 1.6, 5.1], precipitation_probability_max: [54, 25, 33, 25, 18], wind_speed_10m_max: [24.7, 12.7, 25.5, 25.4, 27.1] } },
+        { daily: { weather_code: [53, 51, 61, 61, 73], temperature_2m_max: [16.8, 16.0, 9.2, 3.4, 4.0], temperature_2m_min: [4.9, 7.3, 1.0, -5.0, -5.0], precipitation_probability_max: [62, 41, 41, 28, 22], wind_speed_10m_max: [6.5, 6.0, 9.9, 8.8, 8.7] } }
+      ]
+    };
+
+    function mapWmoCode(code, rainProb) {
+      if (code === 0) return { icon: '☀️', text: '晴朗無雲' };
+      if (code === 1 || code === 2) return { icon: '🌤️', text: '晴時多雲' };
+      if (code === 3) return { icon: '☁️', text: '多雲陰天' };
+      if (code === 45 || code === 48) return { icon: '🌫️', text: '有霧' };
+      if (rainProb !== null && rainProb < 25) return { icon: '⛅', text: '多雲偶飄雨' };
+      if (code >= 51 && code <= 57) return { icon: '🌦️', text: '毛毛細雨' };
+      if (code >= 61 && code <= 67) return { icon: '🌧️', text: '有雨' };
+      if (code >= 71 && code <= 77) return { icon: '🌨️', text: '低溫雨雪機率' };
+      if (code >= 80 && code <= 82) return { icon: '🌦️', text: '局部陣雨' };
+      if (code >= 85 && code <= 86) return { icon: '❄️', text: '陣雪' };
+      if (code >= 95) return { icon: '⛈️', text: '雷陣雨' };
+      return { icon: '🌤️', text: '多雲時晴' };
+    }
+
+    function buildClothingTip(meta, minT, maxT, rain, wind, extraTokyo) {
+      const tips = [];
+      if (meta.dayIdx === 3) {
+        tips.push(`山區極冷必穿防風羽絨衣＋毛帽手套＋暖暖包！${extraTokyo ? `（晚間回東京約 ${extraTokyo}）` : ''}`);
+      } else if (minT <= 3) {
+        tips.push('早晚逼近零度寒流等級，發熱衣＋厚羽絨外套＋暖暖包必備');
+      } else if (maxT <= 11) {
+        tips.push('整天偏冷，建議發熱衣＋毛衣＋防風大衣／羽絨外套');
+      } else {
+        tips.push('洋蔥式穿搭（薄發熱衣＋外罩防風外套，室內暖氣強方便穿脫）');
+      }
+      if (rain >= 40) tips.push('☔ 降雨機率偏高，摺疊傘＋防潑水鞋必帶');
+      else if (rain >= 25) tips.push('☂️ 建議隨身放把輕便摺疊傘備用');
+      if (meta.dayIdx === 2 && (rain >= 30 || wind >= 15)) tips.push('🌇 SHIBUYA SKY 頂樓風大若遇雨可改 46F 室內層賞景');
+      if (meta.dayIdx === 1 && wind >= 12) tips.push('🌊 海邊風較大建議加條圍巾');
+      return tips.join('；') + '。';
+    }
+
+    function renderWeather(locations, statusMsg, dotClass) {
+      const stack = document.getElementById('wxStack');
+      const dot = document.getElementById('wxDot');
+      const statusText = document.getElementById('wxStatusText');
+      if (!stack) return;
+      dot.className = `wx-dot ${dotClass}`;
+      statusText.textContent = statusMsg;
+
+      stack.innerHTML = WX_DAYS_META.map(meta => {
+        const d = locations[meta.locIdx].daily;
+        const i = meta.dayIdx;
+        const minT = Math.round(d.temperature_2m_min[i]);
+        const maxT = Math.round(d.temperature_2m_max[i]);
+        const rain = d.precipitation_probability_max[i] != null ? Math.round(d.precipitation_probability_max[i]) : 0;
+        const wind = d.wind_speed_10m_max[i] != null ? Math.round(d.wind_speed_10m_max[i]) : 0;
+        const cond = mapWmoCode(d.weather_code[i], rain);
+        let extraTokyo = '';
+        if (meta.tokyoIdx !== undefined) {
+          const td = locations[meta.tokyoIdx].daily;
+          extraTokyo = `${Math.round(td.temperature_2m_min[i])}–${Math.round(td.temperature_2m_max[i])}°C`;
+        }
+        const cardCls = rain >= 40 ? 'is-rain' : (minT <= 2 ? 'is-cold' : '');
+        const rainCls = rain >= 40 ? 'hot-rain' : '';
+        const tempCls = minT <= 2 ? 'icy' : '';
+        const tip = buildClothingTip(meta, minT, maxT, rain, wind, extraTokyo);
+
+        return `
+          <article class="wx-card ${cardCls}">
+            <div class="wx-head">
+              <div>
+                <div class="wx-day">${meta.day} ・ ${meta.date}</div>
+                <div class="wx-loc">📍 ${meta.loc}</div>
+              </div>
+              <div class="wx-cond"><span>${cond.icon}</span><span>${cond.text}</span></div>
+            </div>
+            <div class="wx-metrics">
+              <div class="wx-pill ${tempCls}"><small>氣溫範圍</small>${minT}°C ～ ${maxT}°C</div>
+              <div class="wx-pill ${rainCls}"><small>降雨機率</small>☔ ${rain}%</div>
+              <div class="wx-pill"><small>最大風速</small>💨 ${wind} km/h</div>
+            </div>
+            <p class="wx-tip">🧥 ${tip}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function formatNowTime() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    async function fetchLiveWeather(manual = false) {
+      const dot = document.getElementById('wxDot');
+      const statusText = document.getElementById('wxStatusText');
+      if (dot && statusText) {
+        dot.className = 'wx-dot loading';
+        statusText.textContent = '正在連線 Open-Meteo 同步最新預報…';
+      }
+      try {
+        const res = await fetch(WX_API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length < 3 || !data[0].daily) throw new Error('Invalid format');
+        const ts = formatNowTime();
+        try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ updatedAt: ts, locations: data })); } catch {}
+        renderWeather(data, `即時預報已自動同步（${ts}）`, '');
+        if (manual) showToast('已更新至最新即時氣象預報');
+      } catch {
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null'); } catch {}
+        if (cached && cached.locations) {
+          renderWeather(cached.locations, `離線快取預報（${cached.updatedAt}）`, 'offline');
+        } else {
+          renderWeather(FALLBACK_WX.locations, `內建參考預報（${FALLBACK_WX.updatedAt}）`, 'offline');
+        }
+        if (manual) showToast('目前離線，已顯示最新快取預報');
+      }
+    }
+
     initChecklists();
     loadHotelInfo();
+    renderWeather(FALLBACK_WX.locations, `載入中…（基準 ${FALLBACK_WX.updatedAt}）`, 'loading');
+    fetchLiveWeather(false);
     updateNavUI(1);
   </script>
 </body>
