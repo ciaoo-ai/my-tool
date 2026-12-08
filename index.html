@@ -1350,6 +1350,84 @@
       border-radius: 11px;
     }
     .wx-ext:hover { background: #eef6ff; }
+    .fuji-vis-box {
+      margin-top: 8px;
+      background: linear-gradient(135deg, #eef6ff 0%, #f5f3ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+    .fuji-vis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #1e3a8a;
+    }
+    .fuji-score-badge {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      background: #0284c7;
+      white-space: nowrap;
+    }
+    .fuji-score-badge.high { background: #16a34a; }
+    .fuji-score-badge.mid { background: #d97706; }
+    .fuji-score-badge.low { background: #dc2626; }
+    .fuji-vis-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+    .fuji-vis-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+    }
+    .fuji-vis-fill.high { background: linear-gradient(90deg, #4ade80, #16a34a); }
+    .fuji-vis-fill.mid { background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .fuji-vis-fill.low { background: linear-gradient(90deg, #fb7185, #dc2626); }
+    .fuji-vis-slots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .fuji-slot {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 11px;
+      color: #334155;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .fuji-slot strong { color: #1e3a8a; }
+    .fuji-vis-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .fuji-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 6px;
+      border-radius: 8px;
+    }
+    .fuji-link.alt { background: #0f766e; }
   </style>
 </head>
 <body>
@@ -2083,7 +2161,7 @@
 
       <div class="day-banner rose-alert">
         <span>⏰</span>
-        <span><strong>集合時間超重要！</strong>KKday #913916 巴士 <strong>07:20 準時從「東京站丸之內北口 2 號」發車</strong>（須提早 10 分鐘於 <strong>07:10 前</strong>抵達，逾時不候！）。另河口湖氣溫約 -2°C～8°C，務必穿防風羽絨衣、毛帽手套與暖暖包！</span>
+        <span><strong>集合時間超重要！</strong>KKday #913916 巴士 <strong>07:20 準時從「東京站丸之內北口 2 號」發車</strong>（須提早 10 分鐘於 <strong>07:10 前</strong>抵達，逾時不候！）。另河口湖氣溫低且風大，出發前可點 <a href="javascript:goToSlide(3)" style="color:#9f1239; font-weight:900; text-decoration:underline;">🌤️ Slide 3 查看即時富士山能見度＆氣溫</a>！</span>
       </div>
 
       <div class="timeline">
@@ -2962,9 +3040,10 @@
       document.body.removeChild(ta);
     }
 
-    // Live 5-Day Weather Forecast (Open-Meteo Auto-Sync + Offline Fallback)
-    const WX_CACHE_KEY = 'tokyo_winter_5d4n_wx_v1';
+    // Live 5-Day Weather Forecast (Open-Meteo Auto-Sync + Mt. Fuji Visibility + Offline Fallback)
+    const WX_CACHE_KEY = 'tokyo_winter_5d4n_wx_v2';
     const WX_API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=35.6961,35.3192,35.5171&longitude=139.8144,139.5467,138.7518&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=2026-12-18&end_date=2026-12-22';
+    const FUJI_API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=35.5171&longitude=138.7518&hourly=cloud_cover,cloud_cover_low,cloud_cover_mid&timezone=Asia%2FTokyo&start_date=2026-12-21&end_date=2026-12-21';
 
     const WX_DAYS_META = [
       { day: 'DAY 1', date: '12/18 (五)', loc: '東京市區（錦糸町・新宿）', locIdx: 0, dayIdx: 0 },
@@ -2975,13 +3054,56 @@
     ];
 
     const FALLBACK_WX = {
-      updatedAt: '2026/12/08 13:12（內建基準）',
+      updatedAt: '2026/12/08 13:36（內建基準）',
       locations: [
         { daily: { weather_code: [55, 51, 73, 73, 63], temperature_2m_max: [16.9, 16.0, 13.2, 8.6, 8.1], temperature_2m_min: [5.7, 11.2, 1.3, 1.3, 3.5], precipitation_probability_max: [48, 27, 35, 24, 16], wind_speed_10m_max: [12.4, 7.1, 15.6, 16.2, 24.4] } },
         { daily: { weather_code: [80, 53, 71, 71, 63], temperature_2m_max: [18.5, 15.7, 13.8, 8.8, 8.3], temperature_2m_min: [6.8, 11.5, 1.6, 1.6, 5.1], precipitation_probability_max: [54, 25, 33, 25, 18], wind_speed_10m_max: [24.7, 12.7, 25.5, 25.4, 27.1] } },
         { daily: { weather_code: [53, 51, 61, 61, 73], temperature_2m_max: [16.8, 16.0, 9.2, 3.4, 4.0], temperature_2m_min: [4.9, 7.3, 1.0, -5.0, -5.0], precipitation_probability_max: [62, 41, 41, 28, 22], wind_speed_10m_max: [6.5, 6.0, 9.9, 8.8, 8.7] } }
-      ]
+      ],
+      fujiHourly: {
+        cloud_cover: [100,100,100,100,100,100,100,100,100,100,93,83,72,60,52,47,47,51,58,65,72,77,81,84],
+        cloud_cover_low: [99,100,100,100,100,100,100,100,100,100,93,82,69,57,47,42,43,47,55,63,71,77,81,84],
+        cloud_cover_mid: [75,64,55,48,44,41,39,38,37,34,30,26,21,16,11,8,5,1,0,0,0,0,9,21]
+      }
     };
+
+    function calcFujiScore(hourly, hours) {
+      if (!hourly || !hourly.cloud_cover_low || !hourly.cloud_cover_mid) return { score: 5, cloud: 50 };
+      let sumBlock = 0;
+      hours.forEach(h => {
+        const low = hourly.cloud_cover_low[h] ?? hourly.cloud_cover[h] ?? 50;
+        const mid = hourly.cloud_cover_mid[h] ?? hourly.cloud_cover[h] ?? 50;
+        sumBlock += (low * 0.65 + mid * 0.35);
+      });
+      const avgBlock = Math.round(sumBlock / hours.length);
+      const score = Math.max(1, Math.min(10, Math.round((100 - avgBlock) / 10)));
+      return { score, cloud: avgBlock };
+    }
+
+    function buildFujiVisibilityHTML(fujiHourly) {
+      const am = calcFujiScore(fujiHourly, [10, 11, 12]);
+      const pm = calcFujiScore(fujiHourly, [13, 14, 15, 16]);
+      const all = calcFujiScore(fujiHourly, [10, 11, 12, 13, 14, 15, 16]);
+      const cls = all.score >= 8 ? 'high' : (all.score >= 5 ? 'mid' : 'low');
+      const label = all.score >= 8 ? '極高・整顆清晰可見！' : (all.score >= 5 ? '中等・雲間有機會露臉' : '偏低・低雲易遮山頂');
+      return `
+        <div class="fuji-vis-box">
+          <div class="fuji-vis-head">
+            <span>🗻 12/21 富士山能見度預測</span>
+            <span class="fuji-score-badge ${cls}">綜合 ${all.score}/10 分・${label}</span>
+          </div>
+          <div class="fuji-vis-bar"><div class="fuji-vis-fill ${cls}" style="width:${all.score * 10}%"></div></div>
+          <div class="fuji-vis-slots">
+            <div class="fuji-slot">上午 10–12 點（山中湖／忍野）<br /><strong>能見度 ${am.score}/10</strong>（遮蔽雲量 ${am.cloud}%）</div>
+            <div class="fuji-slot">下午 13–16 點（大石／新倉山）<br /><strong>能見度 ${pm.score}/10</strong>（遮蔽雲量 ${pm.cloud}%）</div>
+          </div>
+          <div class="fuji-vis-links">
+            <a class="fuji-link" href="https://fuji-san.info/" target="_blank" rel="noopener">🗻 富士見予報（官方10分制）</a>
+            <a class="fuji-link alt" href="https://www.fujigoko.tv/live/" target="_blank" rel="noopener">📹 河口湖即時監視器</a>
+          </div>
+        </div>
+      `;
+    }
 
     function mapWmoCode(code, rainProb) {
       if (code === 0) return { icon: '☀️', text: '晴朗無雲' };
@@ -3016,7 +3138,7 @@
       return tips.join('；') + '。';
     }
 
-    function renderWeather(locations, statusMsg, dotClass) {
+    function renderWeather(locations, fujiHourly, statusMsg, dotClass) {
       const stack = document.getElementById('wxStack');
       const dot = document.getElementById('wxDot');
       const statusText = document.getElementById('wxStatusText');
@@ -3041,6 +3163,7 @@
         const rainCls = rain >= 40 ? 'hot-rain' : '';
         const tempCls = minT <= 2 ? 'icy' : '';
         const tip = buildClothingTip(meta, minT, maxT, rain, wind, extraTokyo);
+        const fujiHTML = meta.dayIdx === 3 ? buildFujiVisibilityHTML(fujiHourly) : '';
 
         return `
           <article class="wx-card ${cardCls}">
@@ -3057,6 +3180,7 @@
               <div class="wx-pill"><small>最大風速</small>💨 ${wind} km/h</div>
             </div>
             <p class="wx-tip">🧥 ${tip}</p>
+            ${fujiHTML}
           </article>
         `;
       }).join('');
@@ -3073,24 +3197,29 @@
       const statusText = document.getElementById('wxStatusText');
       if (dot && statusText) {
         dot.className = 'wx-dot loading';
-        statusText.textContent = '正在連線 Open-Meteo 同步最新預報…';
+        statusText.textContent = '正在連線 Open-Meteo 同步最新預報＆富士山能見度…';
       }
       try {
-        const res = await fetch(WX_API_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const [wxRes, fujiRes] = await Promise.all([
+          fetch(WX_API_URL, { cache: 'no-store' }),
+          fetch(FUJI_API_URL, { cache: 'no-store' })
+        ]);
+        if (!wxRes.ok) throw new Error('HTTP ' + wxRes.status);
+        const data = await wxRes.json();
+        const fujiData = fujiRes.ok ? await fujiRes.json() : null;
         if (!Array.isArray(data) || data.length < 3 || !data[0].daily) throw new Error('Invalid format');
+        const fujiHourly = (fujiData && fujiData.hourly) ? fujiData.hourly : FALLBACK_WX.fujiHourly;
         const ts = formatNowTime();
-        try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ updatedAt: ts, locations: data })); } catch {}
-        renderWeather(data, `即時預報已自動同步（${ts}）`, '');
-        if (manual) showToast('已更新至最新即時氣象預報');
+        try { localStorage.setItem(WX_CACHE_KEY, JSON.stringify({ updatedAt: ts, locations: data, fujiHourly })); } catch {}
+        renderWeather(data, fujiHourly, `即時預報＆能見度已同步（${ts}）`, '');
+        if (manual) showToast('已更新最新氣象預報＆富士山能見度');
       } catch {
         let cached = null;
         try { cached = JSON.parse(localStorage.getItem(WX_CACHE_KEY) || 'null'); } catch {}
         if (cached && cached.locations) {
-          renderWeather(cached.locations, `離線快取預報（${cached.updatedAt}）`, 'offline');
+          renderWeather(cached.locations, cached.fujiHourly || FALLBACK_WX.fujiHourly, `離線快取預報（${cached.updatedAt}）`, 'offline');
         } else {
-          renderWeather(FALLBACK_WX.locations, `內建參考預報（${FALLBACK_WX.updatedAt}）`, 'offline');
+          renderWeather(FALLBACK_WX.locations, FALLBACK_WX.fujiHourly, `內建參考預報（${FALLBACK_WX.updatedAt}）`, 'offline');
         }
         if (manual) showToast('目前離線，已顯示最新快取預報');
       }
@@ -3098,7 +3227,7 @@
 
     initChecklists();
     loadHotelInfo();
-    renderWeather(FALLBACK_WX.locations, `載入中…（基準 ${FALLBACK_WX.updatedAt}）`, 'loading');
+    renderWeather(FALLBACK_WX.locations, FALLBACK_WX.fujiHourly, `載入中…（基準 ${FALLBACK_WX.updatedAt}）`, 'loading');
     fetchLiveWeather(false);
     updateNavUI(1);
   </script>
